@@ -4,6 +4,11 @@
 #
 Library/
 Temp/
+Logs/
+Obj/
+Build/
+Builds/
+UserSettings/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
