@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3111239916808788812}
   - component: {fileID: 991751092820129824}
   - component: {fileID: 579633551329776338}
+  - component: {fileID: 2513721410257089348}
+  - component: {fileID: 7080225174053285878}
   m_Layer: 0
   m_Name: Sol
   m_TagString: Untagged
@@ -105,3 +107,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2513721410257089348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8260692883164201858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b5a149eb9e87e428ed51cb09b58777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7080225174053285878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8260692883164201858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5920020e2ed54e479b0e3c2a7c16b02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialVelocity: {x: 0, y: 0, z: 0}
+  collisionType: AABB
+  mass: 1
+  isImpactedByGravity: 0
+  isKinematic: 1

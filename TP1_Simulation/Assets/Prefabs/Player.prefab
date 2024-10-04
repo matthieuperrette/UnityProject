@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 8152507395625077923}
   - component: {fileID: 6561058506348780135}
   - component: {fileID: 3644960314719549227}
+  - component: {fileID: 4627572677770388559}
+  - component: {fileID: 1187647494781910908}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -119,5 +121,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialVelocity: {x: 0, y: 0, z: 0}
+  collisionType: AABB
   mass: 2
   isImpactedByGravity: 1
+  isKinematic: 0
+  onEventTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4627572677770388559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7643833530891004874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b5a149eb9e87e428ed51cb09b58777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1187647494781910908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7643833530891004874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acf71f1ae16b55a47958973f0364fe09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
