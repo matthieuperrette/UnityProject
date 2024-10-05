@@ -28,20 +28,25 @@ public class PhysicBody : MonoBehaviour
         _velocity = initialVelocity;
 
     }
-    public UnityEvent<GameObject,Vector3> onCollision;
+    public UnityEvent<GameObject> onCollision;
 
 
-    public void Collision(GameObject obstacle, Vector3 normal)
+    public void Collision(GameObject obstacle, Vector3 normal, Vector3 profondeur)
     {
         if (onCollision != null)
         {
-            print("event triggered");
-            onCollision.Invoke(obstacle, normal);
+            onCollision.Invoke(obstacle);
         }
 
         if (!isKinematic)
         {
             _velocity = conservation * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal);
+            float penetrationAlongNormal = Vector3.Dot(profondeur, normal);
+            //print("add to position : "+ (normal * penetrationAlongNormal).ToString());
+            //print(_parent.name + " : Normal : "+ normal.ToString());
+            //print(_parent.name + " : Velocity : "+ _velocity.ToString());
+            _parent.transform.position += normal * penetrationAlongNormal;
+            _position += normal * penetrationAlongNormal;
         }
     }
     public void SendCollisioner(Collisioner collisioner)
@@ -65,7 +70,7 @@ public class PhysicBody : MonoBehaviour
         return _position;
     }
 
-    void CalculateMovement(Vector3? velocity = null)
+    void CalculateMovement()
     {
         
         _acceleration = _forces / mass + _gravity;
@@ -83,29 +88,6 @@ public class PhysicBody : MonoBehaviour
             transform.position = _position;
         }
     }
-    
-    /*
-Soit C l’ensemble des collisions.
-Pour chaque objet X:
-    Pour chaque autre objet Y:
-        SI C contient (X, Y):
-            CONTINUER au Y suivant
-        Pour chaque polygone P de X:
-            Pour chaque sommet S de P:
-            SI P est dans Y:
-                AJOUTER (X, Y) à C
-                CONTINUER au Y suivant
-            Pour chaque arrête A de de P:
-                Pour chaque polygone Q de Y:
-                    Déterminer le plan F du polygone Q:
-                    SI A croise F au point W:
-                        SI W est dans Q:
-                        AJOUTER (X, Y) à C
-                        CONTINUER au Y suivant
-                        
-        -> pour tous les couples dans C réagir : 
-        
-*/
 }
 
     

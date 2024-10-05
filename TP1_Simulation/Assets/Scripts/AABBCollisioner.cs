@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class Collisioner : MonoBehaviour
 {
-    
+
 }
 
 public class AABBCollisioner : Collisioner
@@ -21,13 +22,12 @@ public class AABBCollisioner : Collisioner
         _parent = gameObject;
         PhysicBody phys = _parent.GetComponent<PhysicBody>();
         _isKinematic = phys.isKinematic;
+        print("Sending " + _parent.name);
         phys.SendCollisioner(this);
     }
 
     public Vector3 GetMax()
     {
-        if(_parent == null)
-            _parent = gameObject;
         //AABB max doit etre calculer seulement s'il ne l'a pas eja ete ou si il bouge
         if (!_isKinematic || !_maxCalculated)
         {
@@ -39,8 +39,6 @@ public class AABBCollisioner : Collisioner
     
     public Vector3 GetMin()
     {
-        if(_parent == null)
-            _parent = gameObject;
         //AABB min doit etre calculer seulement s'il ne l'a pas eja ete ou s'il bouge
         if (!_isKinematic || !_minCalculated)
         {
@@ -48,11 +46,5 @@ public class AABBCollisioner : Collisioner
             _minCalculated = true;
         }
         return _min;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

@@ -31,11 +31,12 @@ public class GameLoop : MonoBehaviour
             print("score : " + score);
         }
         _currentlyPlaying = (_currentlyPlaying + 1) % players.Count;
-        GameObject currentProj= Instantiate(projectile, players[_currentlyPlaying].transform.position, Quaternion.identity);
+        Vector3 offset = new Vector3(-1, 0, 0);
+        GameObject currentProj= Instantiate(projectile,  offset + players[_currentlyPlaying].transform.position, Quaternion.identity);
         var projectileScript = currentProj.GetComponent<Projectile>();
         projectileScript.setManager(this);
         var physicProjectileScript = currentProj.GetComponent<PhysicBody>();
-        physicProjectileScript.initialVelocity = new Vector3(-10,8,0);
+        physicProjectileScript.initialVelocity = new Vector3(Random.Range(-10.0f, 0f),Random.Range(0f, 10.0f),Random.Range(-5f, 5f));//randomize
     }
     
     void Quit()

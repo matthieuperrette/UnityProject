@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1183872784805887020}
   - component: {fileID: 6785650429800480265}
   - component: {fileID: 6302931217262492296}
+  - component: {fileID: 8694533343302321217}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -120,8 +121,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialVelocity: {x: -10, y: 10, z: 0}
+  collisionType: sphere
   mass: 1
   isImpactedByGravity: 1
+  isKinematic: 0
+  conservation: 0.8
+  onCollision:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &6302931217262492296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132,5 +139,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bff1b735cee8ab9428fc7a4a0c4d44bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8694533343302321217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4589620156464884317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4988c8b726c68847a390b5269bc1137, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

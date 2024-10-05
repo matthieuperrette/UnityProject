@@ -5,23 +5,27 @@ using UnityEngine;
 public class Players : MonoBehaviour
 {
     
-    public PhysicBody physicBody;
+    private PhysicBody _physicBody;
 
     private void Start()
     {
+        _physicBody = gameObject.GetComponent<PhysicBody>();
         // Ajouter une méthode à l'événement (cela peut aussi être fait dans l'éditeur)
-        physicBody.onCollision.AddListener(Collision);
+        _physicBody.onCollision.AddListener(Collision);
     }
 
-    private void Collision(GameObject obstacle, Vector3 normal)
+    private void Collision(GameObject obstacle)
     {
-        print("Choc !!");
+        //!Collision
     }
-    // Start is called before the first frame update
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+    private void OnDestroy()
+    {
+        _physicBody.onCollision.RemoveListener(Collision);
     }
 }
