@@ -36,7 +36,7 @@ public class GameLoop : MonoBehaviour
         var projectileScript = currentProj.GetComponent<Projectile>();
         projectileScript.setManager(this);
         var physicProjectileScript = currentProj.GetComponent<PhysicBody>();
-        physicProjectileScript.initialVelocity = new Vector3(Random.Range(-10.0f, 0f),Random.Range(0f, 10.0f),Random.Range(-5f, 5f));//randomize
+        physicProjectileScript.initialVelocity = new Vector3(Random.Range(-10.0f, -3f),Random.Range(3f, 10.0f),Random.Range(-5f, 5f));//randomize
     }
     
     void Quit()
