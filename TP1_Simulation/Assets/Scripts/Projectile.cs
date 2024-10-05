@@ -7,6 +7,7 @@ public class Projectile : MonoBehaviour
     
     private GameLoop _gameManager;
     private PhysicBody _physicBody;
+    private int _antiSoftlock;
     
     public void setManager(GameLoop gameManager)
     {
@@ -41,7 +42,8 @@ public class Projectile : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (gameObject.transform.position.y < -10)
+        _antiSoftlock++; //si la boule se block on la détruit au bout d'un certain temps
+        if (gameObject.transform.position.y < -1 || _antiSoftlock == 600)
         {
             Destroy(gameObject);
             _gameManager.nextPlayer();

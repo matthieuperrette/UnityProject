@@ -539,6 +539,8 @@ GameObject:
   - component: {fileID: 1023873240}
   - component: {fileID: 1023873239}
   - component: {fileID: 1023873238}
+  - component: {fileID: 1023873243}
+  - component: {fileID: 1023873242}
   m_Layer: 0
   m_Name: mur
   m_TagString: Untagged
@@ -632,6 +634,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1023873242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023873237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b5a149eb9e87e428ed51cb09b58777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1023873243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023873237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5920020e2ed54e479b0e3c2a7c16b02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialVelocity: {x: 0, y: 0, z: 0}
+  collisionType: AABB
+  mass: 1
+  isImpactedByGravity: 0
+  isKinematic: 1
+  conservation: 0
+  onCollision:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1991697025
 PrefabInstance:
   m_ObjectHideFlags: 0
