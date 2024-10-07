@@ -18,7 +18,7 @@ public class PhysicBody : MonoBehaviour
     public bool isImpactedByGravity = true;
     public bool isKinematic = false;
     public float conservation = 0;
-
+    public float frictionCoefficient = 0.1f;
     // Start is called before the first frame update
     void Start()
     {
