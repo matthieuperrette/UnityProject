@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -226,13 +227,38 @@ public class CollisionManager : MonoBehaviour
                             tempObjYBody.Collision(tempObjX, normal, profondeur);
                         }
                     }
+                    _dejaCalcule.Add((objXId, objYId));
                     continue;
                 }
-
+                
                 if (objXBody.GetCollisionType() == "sphere" && objYBody.GetCollisionType() == "sphere")
                 {
+                    SphereCollisioner sphereCol1 = (SphereCollisioner)objYcollisioner;
+                    SphereCollisioner sphereCol2 = (SphereCollisioner)objXcollisioner;
                     //Pas fait cas non applicable dans notre jeu aucune sphere existe en même temps
-                    continue;
+                    
+                    float dist_centre =  (objXcollisioner.transform.position - objYcollisioner.transform.position).magnitude; 
+                   
+                    float diff_rayon =  sphereCol2.GetRadius() + sphereCol1.GetRadius();
+                    print("Distance des centre"+dist_centre + "difference de rayon"+ diff_rayon +"\n");
+                    float prof = 0.0f;
+                    if ((dist_centre * dist_centre) <= (diff_rayon * diff_rayon))
+                    {
+                        prof  = sphereCol1.GetRadius() - sphereCol2.GetRadius();
+                        profondeur = new Vector3(prof,prof,prof);
+                       
+                        normal = objXcollisioner.transform.position - objYcollisioner.transform.position;
+                        normal = normal.normalized;
+                        
+                        if (!objXBody.isKinematic) 
+                        {   profondeur = profondeur / 2;
+                             //les deux objets doivent se repousser
+                            objXBody.Collision(objY, -normal, profondeur);
+                        }
+                        objYBody.Collision(objX, normal, profondeur);
+                        _dejaCalcule.Add((objXId, objYId));
+                        print("Collision détectée asdsfdsafa");
+                    }
                 }
                 
             }
