@@ -16,13 +16,14 @@ public class AABBCollisioner : Collisioner
     private GameObject _parent;
     private bool _maxCalculated = false;
     private bool _minCalculated = false;
+    
     // Start is called before the first frame update
     void Start()
     {
         _parent = gameObject;
         PhysicBody phys = _parent.GetComponent<PhysicBody>();
         _isKinematic = phys.isKinematic;
-        print("Sending " + _parent.name);
+        //enregistre dans le manager le collisioner
         phys.SendCollisioner(this);
     }
 
@@ -39,7 +40,7 @@ public class AABBCollisioner : Collisioner
     
     public Vector3 GetMin()
     {
-        //AABB min doit etre calculer seulement s'il ne l'a pas eja ete ou s'il bouge
+        //AABB min doit etre calculer seulement s'il ne l'a pas deja ete ou s'il bouge
         if (!_isKinematic || !_minCalculated)
         {
             _min = _parent.transform.position - _parent.transform.localScale / 2;

@@ -16,7 +16,6 @@ public class Projectile : MonoBehaviour
     private void Start()
     {
         _physicBody = gameObject.GetComponent<PhysicBody>();
-        // Ajouter une méthode à l'événement (cela peut aussi être fait dans l'éditeur)
         _physicBody.onCollision.AddListener(Collision);
     }
 
@@ -35,7 +34,7 @@ public class Projectile : MonoBehaviour
             _gameManager.nextPlayer();
             Destroy(gameObject);
         }
-        
+        //autres : application de la physique via physicBody
         
     }
 

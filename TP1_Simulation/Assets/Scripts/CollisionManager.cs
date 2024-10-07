@@ -20,10 +20,10 @@ public class CollisionManager : MonoBehaviour
             Instance = this; 
         } 
     }
+    //fin du code pris
     
     private List<(GameObject, PhysicBody, Collisioner)> _needToProcess = new List<(GameObject, PhysicBody, Collisioner)>();
     private List<(int,int)> _dejaCalcule = new List<(int,int)>();
-    private List<(GameObject,GameObject)> _collisionObjects = new List<(GameObject,GameObject)>();
     // Start is called before the first frame update
     void Start()
     {
@@ -79,47 +79,45 @@ public class CollisionManager : MonoBehaviour
         bool inverse;
         Vector3 profondeur;
         Vector3 normal;
+        int objXId;
+        int objYId;
+        
         for (int i = 0; i < _needToProcess.Count; i++)
         //foreach (var processX in _needToProcess)
         {
-            /*objX = processX.Item1;
-            objXBody = processX.Item2;
-            objXcollisioner = processX.Item3;*/
+            //on enregistre les infos de X
             objX = _needToProcess[i].Item1;
             objXBody = _needToProcess[i].Item2;
             objXcollisioner = _needToProcess[i].Item3;
-            int objXId = objX.GetInstanceID();
+            objXId = objX.GetInstanceID();
+            
             if (objXBody.isKinematic) //on ne calcul que pour les objets en mouvements
             {
                 continue;
             }
             for (int j = 0; j < _needToProcess.Count; j++)
-            //foreach (var processY in _needToProcess)
             {
-                /*
-                objY = processY.Item1;
-                objYBody = processY.Item2;
-                objYcollisioner = processY.Item3;*/
+                //infos de Y
                 objY = _needToProcess[j].Item1;
                 objYBody = _needToProcess[j].Item2;
                 objYcollisioner = _needToProcess[j].Item3;
-               /* if (objX.name == "Ball(Clone)" && objY.name =="Sol (1)")
-                    print("objX : " + objX.name + "objY : " + objY.name);*/
+                objYId = objY.GetInstanceID();
                 
-                int objYId = objY.GetInstanceID();
-                if (objXId == objYId)
+                if (objXId == objYId) //même objet
                 {
                     continue;
                 }
-/*
-                //check if (X,Y) is in list or (Y,X) so that we do not calculate two times the collision
+                
+                //s'assurer qu'on ne la pas deja calcule
                 if (_dejaCalcule.Contains((objYId, objXId)) || _dejaCalcule.Contains((objXId, objYId)))
                 {
                     continue;
-                }*/
-                //entre deux AABB
+                }
+                
+                //collision entre deux AABB
                 if (objXBody.GetCollisionType() == "AABB" && objYBody.GetCollisionType() == "AABB")
                 {
+                    //recup via la classe abstraite
                     AABBCollisioner AABBX = (AABBCollisioner)objXcollisioner;
                     AABBCollisioner AABBY = (AABBCollisioner)objYcollisioner;
                     
@@ -129,20 +127,21 @@ public class CollisionManager : MonoBehaviour
                     Vector3 minY = AABBY.GetMin();
                     Vector3 maxY = AABBY.GetMax();
                     
-                    //la profondeur à laquelle les deux AABB se rencontrent
-                    float xOverlap = Mathf.Min(maxX.x - minY.x, maxY.x - minX.x);
-                    float yOverlap = Mathf.Min(maxX.y - minY.y, maxY.y - minX.y);
-                    float zOverlap = Mathf.Min(maxX.z - minY.z, maxY.z - minX.z);
-                    
-                    profondeur=new Vector3(xOverlap, yOverlap, zOverlap);
-                    
-                    if (AABBTest(maxX,minX,maxY,minY))
+                    if (AABBTest(maxX,minX,maxY,minY)) //Collision ?
                     {
-                        if (xOverlap < yOverlap && xOverlap < zOverlap)
+                        
+                        float xChevauchement = Mathf.Min(maxX.x - minY.x, maxY.x - minX.x);
+                        float yChevauchement = Mathf.Min(maxX.y - minY.y, maxY.y - minX.y);
+                        float zChevauchement = Mathf.Min(maxX.z - minY.z, maxY.z - minX.z);
+                    
+                        //la profondeur à laquelle les deux AABB se rencontrent
+                        profondeur=new Vector3(xChevauchement, yChevauchement, zChevauchement);
+                        
+                        if (xChevauchement < yChevauchement && xChevauchement < zChevauchement)
                         {
                             normal = new Vector3(maxX.x > minY.x ? 1 : -1, 0, 0);  // Normale sur l'axe X
                         }
-                        else if (yOverlap < zOverlap)
+                        else if (yChevauchement < zChevauchement)
                         {
                             normal = new Vector3(0, maxX.y > minY.y ? 1 : -1, 0);  // Normale sur l'axe Y
                         }
@@ -164,14 +163,11 @@ public class CollisionManager : MonoBehaviour
                     }
                 }
                 
-                //print("objX : " + objX.name + "objY : " + objY.name);
                 //Entre une sphere et un AABB
                 if (objXBody.GetCollisionType() == "AABB" && objYBody.GetCollisionType() == "sphere" ||
                     objXBody.GetCollisionType() == "sphere" && objYBody.GetCollisionType() == "AABB")
                 {
-                    //print("HOOOO");
                     //on inverse pour que X corresponde a notre AABB
-                    
                     GameObject tempObjX = objX;
                     PhysicBody tempObjXBody = objXBody;
                     Collisioner tempObjXcollisioner = objXcollisioner;
@@ -179,22 +175,22 @@ public class CollisionManager : MonoBehaviour
                     PhysicBody tempObjYBody = objYBody;
                     Collisioner tempObjYcollisioner = objYcollisioner;
                     inverse = false;
+                    
                     if (objXBody.GetCollisionType() == "sphere")
                     {
                         inverse = true;
-                        GameObject tempObj = objX;
-                        PhysicBody tempPhys = objXBody;
-                        Collisioner tempCol = objXcollisioner;
                         tempObjX = objY;
                         tempObjXBody = objYBody;
                         tempObjXcollisioner = objYcollisioner;
-                        tempObjY = tempObj;
-                        tempObjYBody = tempPhys;
-                        tempObjYcollisioner = tempCol;
+                        tempObjY = objX;
+                        tempObjYBody = objXBody;
+                        tempObjYcollisioner = objXcollisioner;
                     }
-
+                    
+                    //recup via la classe abstraite
                     AABBCollisioner AABBcol = (AABBCollisioner)tempObjXcollisioner;
                     SphereCollisioner sphereCol = (SphereCollisioner)tempObjYcollisioner;
+                    
                     float rayon = sphereCol.GetRadius();
                     Vector3 centre = tempObjY.transform.position;
                     Vector3 pointPlusProche = PointLePlusProcheAABB(AABBcol, centre);
@@ -206,25 +202,21 @@ public class CollisionManager : MonoBehaviour
                        // print("collision");
                         float prof = rayon - distance;
                         profondeur = new Vector3(prof,prof,prof);
-                        // inverse : Y est forcement non kinematic
                         // !inverse : X est forcement non kinematic
+                        // inverse : Y est forcement non kinematic
                         normal = centre - pointPlusProche;
                         normal = normal.normalized;
-                        //print("normal = centre - pointPlusProche =>"+ normal+" = "+centre +" - "+pointPlusProche);
                         if (!inverse)
                         {
-                           // print("Here");
                             if (!tempObjYBody.isKinematic) 
                             {
                                 profondeur = profondeur / 2; //les deux objets doivent se repousser
                                 tempObjYBody.Collision(tempObjX, -normal, profondeur);
-                            
                             }
                             tempObjXBody.Collision(tempObjY, normal, profondeur);
                         }
                         else
                         {
-                           // print("There");
                             if (!tempObjXBody.isKinematic) 
                             {
                                 profondeur = profondeur / 2; //les deux objets doivent se repousser
@@ -239,32 +231,12 @@ public class CollisionManager : MonoBehaviour
 
                 if (objXBody.GetCollisionType() == "sphere" && objYBody.GetCollisionType() == "sphere")
                 {
-                    //Pas encore fait
+                    //Pas fait cas non applicable dans notre jeu aucune sphere existe en même temps
                     continue;
                 }
                 
             }
         }
-        //_dejaCalcule.Clear();
-
-        /*
-
-        Soit C l’ensemble des collisions.
-            Pour chaque objet X:
-        Pour chaque autre objet Y:
-        SI C contient (X, Y):
-        CONTINUER au Y suivant
-        Pour chaque polygone P de X:
-        Pour chaque sommet S de P:
-        SI P est dans Y:
-        AJOUTER (X, Y) à C
-        CONTINUER au Y suivant
-        Pour chaque arrête A de de P:
-        Pour chaque polygone Q de Y:
-        Déterminer le plan F du polygone Q:
-        SI A croise F au point W:
-        SI W est dans Q:
-        AJOUTER (X, Y) à C
-        CONTINUER au Y suivant*/
+        _dejaCalcule.Clear();
     }
 }
