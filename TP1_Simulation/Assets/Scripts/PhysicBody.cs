@@ -41,17 +41,17 @@ public class PhysicBody : MonoBehaviour
         if (!isKinematic)
         {
             _velocity = conservation * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal);
-            float penetrationAlongNormal = Vector3.Dot(profondeur, normal);
+            float penetrationNormal = Vector3.Dot(profondeur, normal);
             //print("add to position : "+ (normal * penetrationAlongNormal).ToString());
             //print(_parent.name + " : Normal : "+ normal.ToString());
             //print(_parent.name + " : Velocity : "+ _velocity.ToString());
-            _parent.transform.position += normal * penetrationAlongNormal;
-            _position += normal * penetrationAlongNormal;
+            _parent.transform.position += normal * penetrationNormal;
+            _position += normal * penetrationNormal;
         }
     }
     public void SendCollisioner(Collisioner collisioner)
     {
-        CollisionManager.Instance.AddObject(_parent, this, collisioner);
+        CollisionManager.Instance.AddObject(_parent, this, collisioner); //infos necessaire pour le collisionManager
     }
 
     public string GetCollisionType()
@@ -59,20 +59,15 @@ public class PhysicBody : MonoBehaviour
         return collisionType;
     }
 
-    //force à faire : frottements, force normal lors de collision, rotation ou inertie?
+    //force à faire : frottements, rotation ou inertie?
     public void AddForce(Vector3 force)
     {
         _forces += force;
     }
 
-    public Vector3 GetFuturPosition()
-    {
-        return _position;
-    }
-
     void CalculateMovement()
     {
-        
+        //Somme des forces ici dans le cas d'ajout de forces
         _acceleration = _forces / mass + _gravity;
         _position = _position + _velocity * Time.deltaTime +
                     (_acceleration * (Time.deltaTime * Time.deltaTime)) / 2;

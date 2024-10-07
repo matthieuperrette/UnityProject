@@ -4,13 +4,12 @@ using UnityEngine;
 
 public class SphereCollisioner : Collisioner
 {
-    // Start is called before the first frame update
     private GameObject _parent;
     private float _radius;
     void Start()
     {
         _parent = gameObject;
-        //une sphere de base fait 1 de diametre
+        //une sphere de base fait 1 de diametre dans Unity donc 0.5 de rayon
         _radius = 0.5f * _parent.transform.localScale.x;
         PhysicBody phys = _parent.GetComponent<PhysicBody>();
         phys.SendCollisioner(this);

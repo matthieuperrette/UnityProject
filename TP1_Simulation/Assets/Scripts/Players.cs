@@ -9,9 +9,8 @@ public class Players : MonoBehaviour
 
     private void Start()
     {
-        _physicBody = gameObject.GetComponent<PhysicBody>();
-        // Ajouter une méthode à l'événement (cela peut aussi être fait dans l'éditeur)
-        _physicBody.onCollision.AddListener(Collision);
+        //_physicBody = gameObject.GetComponent<PhysicBody>();
+        //_physicBody.onCollision.AddListener(Collision);
     }
 
     private void Collision(GameObject obstacle)
@@ -19,13 +18,8 @@ public class Players : MonoBehaviour
         //!Collision
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private void OnDestroy()
     {
-        _physicBody.onCollision.RemoveListener(Collision);
+        //_physicBody.onCollision.RemoveListener(Collision);
     }
 }
