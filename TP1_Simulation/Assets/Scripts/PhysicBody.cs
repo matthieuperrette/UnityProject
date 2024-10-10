@@ -16,15 +16,15 @@ public class PhysicBody : MonoBehaviour
     public Vector3 forceAppliquees = Vector3.zero; //force en dehors des forces physiques
     private Vector3 _gravity;
     private Vector3 _torque; 
-    public Vector3 angularVelocity = Vector3.zero;
+    public Vector3 initialAngularVelocity = Vector3.zero;
     private Quaternion _rotation;
     public float rotationalInertia = 1.0f;
     //public float damping = 1.0f;
     private string _collisionType;
     public float mass = 1.0f;
     public bool isImpactedByGravity = true;
-    public bool isKinematic = false;
-    public float conservation = 0;
+    public bool isKinematic;
+    public float conservationRebond;
     public float frictionStatiqueCoefficient = 0.5f;
     public float frictionDynamiqueCoefficient = 0.2f;
     // Start is called before the first frame update
@@ -59,7 +59,7 @@ public class PhysicBody : MonoBehaviour
         if (!isKinematic)
         {
             //rebond
-            _velocity = conservation * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal); 
+            _velocity = conservationRebond * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal); 
             
             //on sort l'objet de l'obstacle
             float penetrationNormal = Vector3.Dot(profondeur, normal);
@@ -134,7 +134,7 @@ public class PhysicBody : MonoBehaviour
 
     void ApplyTorque()
     {
-        angularVelocity += _torque / rotationalInertia;
+        initialAngularVelocity += _torque / rotationalInertia;
         _torque = Vector3.zero; 
     }
 
