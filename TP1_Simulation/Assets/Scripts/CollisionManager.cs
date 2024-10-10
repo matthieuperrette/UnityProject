@@ -31,7 +31,7 @@ public class CollisionManager : MonoBehaviour
         Awake();
     }
 
-    public void remove(GameObject toRemove)
+    public void Remove(GameObject toRemove)
     {
         for (int i = 0; i < _needToProcess.Count; i++)
         {

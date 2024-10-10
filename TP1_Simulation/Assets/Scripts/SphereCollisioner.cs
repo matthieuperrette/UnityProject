@@ -21,7 +21,7 @@ public class SphereCollisioner : Collisioner
     }
     private void OnDestroy()
     {
-        CollisionManager.Instance.remove(_parent);
+        CollisionManager.Instance.Remove(_parent);
     }
     
 }

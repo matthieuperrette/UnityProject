@@ -2,6 +2,7 @@
 //using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public class PhysicBody : MonoBehaviour
 {
@@ -12,26 +13,37 @@ public class PhysicBody : MonoBehaviour
     public Vector3 initialVelocity = Vector3.zero;
     private Vector3 _acceleration;
     private Vector3 _forces = Vector3.zero;
+    public Vector3 forceAppliquees = Vector3.zero; //force en dehors des forces physiques
     private Vector3 _gravity;
     private Vector3 _torque; 
     public Vector3 angularVelocity = Vector3.zero;
     private Quaternion _rotation;
     public float rotationalInertia = 1.0f;
-    public float damping = 1.0f;
-    public string collisionType;
+    //public float damping = 1.0f;
+    private string _collisionType;
     public float mass = 1.0f;
     public bool isImpactedByGravity = true;
     public bool isKinematic = false;
     public float conservation = 0;
-    public float frictionCoefficient = 0.1f;
+    public float frictionStatiqueCoefficient = 0.5f;
+    public float frictionDynamiqueCoefficient = 0.2f;
     // Start is called before the first frame update
     void Start()
     {
-        _gravity = isImpactedByGravity ? Physics.gravity : Vector3.zero;
+        _gravity = isImpactedByGravity ? Physics.gravity * mass : Vector3.zero;
         _parent = gameObject;
         _position = _parent.transform.position;
         _velocity = initialVelocity;
-
+        
+        //on retiens quel type de collisioner est present
+        if (_parent.GetComponent<AABBCollisioner>() != null)
+        {
+            _collisionType = "AABB";
+        }
+        if (_parent.GetComponent<SphereCollisioner>() != null)
+        {
+            _collisionType = "sphere";
+        }
     }
     public UnityEvent<GameObject> onCollision;
 
@@ -46,15 +58,22 @@ public class PhysicBody : MonoBehaviour
 
         if (!isKinematic)
         {
-            _velocity = conservation * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal);
+            //rebond
+            _velocity = conservation * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal); 
+            
+            //on sort l'objet de l'obstacle
             float penetrationNormal = Vector3.Dot(profondeur, normal);
-            //print("add to position : "+ (normal * penetrationAlongNormal).ToString());
-            //print(_parent.name + " : Normal : "+ normal.ToString());
-            //print(_parent.name + " : Velocity : "+ _velocity.ToString());
-           // _torque = Vector3.Cross(normal, _velocity);//rotation (moment de force)
             _parent.transform.position += normal * penetrationNormal;
-            _position += normal * penetrationNormal;
-            //applyFriction();
+            _position += normal * penetrationNormal; 
+            
+           // _torque = Vector3.Cross(normal, _velocity);//rotation (moment de force)
+           
+            //force normal en contact avec l'objet (contact avec un objet)
+            Vector3 forceNormal = Vector3.Dot(_gravity, normal) * normal;
+            _forces += forceNormal;
+            
+            //applique la friction adéquate (statique ou dynamique)
+            Frottement(forceNormal, normal);
         }
     }
     public void SendCollisioner(Collisioner collisioner)
@@ -64,25 +83,53 @@ public class PhysicBody : MonoBehaviour
 
     public string GetCollisionType()
     {
-        return collisionType;
+        return _collisionType;
     }
 
     //force à faire : frottements, rotation ou inertie?
-    public void AddForce(Vector3 force)
+    public void AjoutForce(Vector3 force)
     {
-        _forces += force;
+        forceAppliquees += force;
     }
 
-     void ApplyFriction()
+     void Frottement(Vector3 forceNormal, Vector3 normalSurface)
     {
-        if (_velocity.magnitude > 0.1f){ 
-            Vector3 friction = _velocity.normalized * (-frictionCoefficient * mass * Physics.gravity.magnitude);
-            _forces += friction;
-            
-     
-           print("AJOUT DE LA FRICTION" + friction + "LES FORCES:" + _forces);
-        }
         
+        Vector3 normalCompo = Vector3.Dot(_forces, normalSurface) * normalSurface;
+        // tangentielle aux forces
+        Vector3 tangentielleCompo = _forces - normalCompo;
+        if (_velocity.magnitude < 0.1f)
+        {
+                
+            
+            if (tangentielleCompo.magnitude > frictionStatiqueCoefficient * forceNormal.magnitude)
+            { 
+                // statique mais trop de force donc dynamique
+                FrottementDynamique(forceNormal, normalSurface);
+            }
+            else
+            {
+                //frottement statique sans déplacement
+                _forces += -tangentielleCompo;
+            }
+        }
+        else
+        { 
+            //dynamique
+            FrottementDynamique(forceNormal, normalSurface);
+        }
+    }
+
+    void FrottementDynamique(Vector3 forceNormal, Vector3 normalSurface)
+    {
+        Vector3 tangentielleVeocite = _velocity - Vector3.Dot(_velocity, normalSurface) * normalSurface;
+
+        float dynamicFrictionForceMagnitude = frictionDynamiqueCoefficient * forceNormal.magnitude;
+
+        // La direction de la friction dynamique est opposée à la direction de la vitesse tangentielle
+        Vector3 dynamicFrictionForce = -tangentielleVeocite.normalized * dynamicFrictionForceMagnitude;
+
+        _forces += dynamicFrictionForce;
     }
 
     void ApplyTorque()
@@ -91,24 +138,20 @@ public class PhysicBody : MonoBehaviour
         _torque = Vector3.zero; 
     }
 
-    void ApplyInertia()
+
+    void CalculMouvement()
     {
-        _velocity *= damping;
-        print("Velocité après inertie linéaire" + _velocity.magnitude);
-    }
-    void CalculateMovement()
-    {
-        //Somme des forces ici dans le cas d'ajout de forces
-        ApplyFriction();//ajoute aux forces la friction au moment de la collision
-        _acceleration = _forces / mass + _gravity;
+        _forces += _gravity; //force normal et frottement ajoute dans le cas de collision
+        _acceleration = _forces / mass;
         _position = _position + _velocity * Time.deltaTime +
                     (_acceleration * (Time.deltaTime * Time.deltaTime)) / 2;
         _velocity = _velocity + _acceleration * Time.deltaTime;
         
      //   Quaternion deltaRotation = Quaternion.Euler(angularVelocity * Time.deltaTime);
        // transform.rotation = deltaRotation * transform.rotation;
-        
-        _forces = Vector3.zero;
+       
+       //réinitialisation des forces (on laisse juste celles ajoutees en ehors de la physique)
+        _forces = forceAppliquees; 
     }
     
 // Update is called once per frame
@@ -116,8 +159,7 @@ public class PhysicBody : MonoBehaviour
     {
         if (!isKinematic)
         {
-            CalculateMovement();
-            ApplyInertia();
+            CalculMouvement();
             transform.position = _position;
         }
     }

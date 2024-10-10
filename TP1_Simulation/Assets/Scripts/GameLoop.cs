@@ -32,10 +32,10 @@ public class GameLoop : MonoBehaviour
         {
             _scores.Add(0);
         }
-        nextPlayer();
+        JoueurSuivant();
     }
 
-    public void nextPlayer()
+    public void JoueurSuivant()
     {
         foreach (var score in _scores)
         {
@@ -49,8 +49,6 @@ public class GameLoop : MonoBehaviour
         Vector3 offset = new Vector3(-1, 0, 0); //pour faire apparaitre la boule en dehors du joueur
         //creation projectile
         GameObject currentProj= Instantiate(projectile,  offset + players[_currentlyPlaying].transform.position, Quaternion.identity);
-        var projectileScript = currentProj.GetComponent<Projectile>();
-         projectileScript.setManager(this);
         var physicProjectileScript = currentProj.GetComponent<PhysicBody>();
         //random velocite
         physicProjectileScript.initialVelocity = new Vector3(Random.Range(-10.0f, -3f),Random.Range(3f, 10.0f),Random.Range(-5f, 5f));
@@ -67,7 +65,7 @@ public class GameLoop : MonoBehaviour
         #endif
     }
 
-    public void goal()
+    public void Goal()
     {
         _scores[_currentlyPlaying]++;
     }

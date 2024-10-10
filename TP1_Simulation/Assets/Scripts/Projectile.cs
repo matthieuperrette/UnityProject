@@ -5,14 +5,9 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     
-    private GameLoop _gameManager;
     private PhysicBody _physicBody;
     private int _antiSoftlock;
     
-    public void setManager(GameLoop gameManager)
-    {
-        _gameManager = gameManager;
-    }
     private void Start()
     {
         _physicBody = gameObject.GetComponent<PhysicBody>();
@@ -25,13 +20,13 @@ public class Projectile : MonoBehaviour
         if (obstacle.name == "Panier")
         {
             print("GOAAAAAL !!!");
-            _gameManager.goal();
-            _gameManager.nextPlayer();
+            GameLoop.Instance.Goal();
+            GameLoop.Instance.JoueurSuivant();
             Destroy(gameObject);
         }
         if (obstacle.name == "Sol")
         {
-            _gameManager.nextPlayer();
+            GameLoop.Instance.JoueurSuivant();
             Destroy(gameObject);
         }
         //autres : application de la physique via physicBody
@@ -45,7 +40,7 @@ public class Projectile : MonoBehaviour
         if (gameObject.transform.position.y < -1 || _antiSoftlock == 600)
         {
             Destroy(gameObject);
-            _gameManager.nextPlayer();
+            GameLoop.Instance.JoueurSuivant();
         }
     }
     
