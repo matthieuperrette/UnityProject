@@ -121,11 +121,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialVelocity: {x: -10, y: 10, z: 0}
+  angularVelocity: {x: 0, y: 0, z: 0}
+  rotationalInertia: 1
+  damping: 1
   collisionType: sphere
   mass: 1
   isImpactedByGravity: 1
   isKinematic: 0
-  conservation: 0.8
+  conservation: 0.9
+  frictionCoefficient: 0.1
   onCollision:
     m_PersistentCalls:
       m_Calls: []
