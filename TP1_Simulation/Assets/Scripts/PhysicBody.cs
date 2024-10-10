@@ -134,11 +134,23 @@ public class PhysicBody : MonoBehaviour
 
     void ApplyTorque()
     {
-        initialAngularVelocity += _torque / rotationalInertia;
-        _torque = Vector3.zero; 
+        initialAngularVelocity += _torque / rotationalInertia * Time.deltaTime;
+      
     }
 
+    void ApplyRotation()
+    {
+        ApplyTorque();
+        Quaternion deltaRotation = Quaternion.Euler(initialAngularVelocity * Time.deltaTime);
+        transform.rotation = deltaRotation * transform.rotation;
+        print("Rotation changed" +  transform.rotation);
 
+    }
+
+    public void AddTorque(Vector3 torque)
+    {
+        _torque += torque;
+    }
     void CalculMouvement()
     {
         _forces += _gravity; //force normal et frottement ajoute dans le cas de collision
@@ -147,9 +159,7 @@ public class PhysicBody : MonoBehaviour
                     (_acceleration * (Time.deltaTime * Time.deltaTime)) / 2;
         _velocity = _velocity + _acceleration * Time.deltaTime;
         
-     //   Quaternion deltaRotation = Quaternion.Euler(angularVelocity * Time.deltaTime);
-       // transform.rotation = deltaRotation * transform.rotation;
-       
+   
        //réinitialisation des forces (on laisse juste celles ajoutees en ehors de la physique)
         _forces = forceAppliquees; 
     }
@@ -160,6 +170,7 @@ public class PhysicBody : MonoBehaviour
         if (!isKinematic)
         {
             CalculMouvement();
+            ApplyRotation();
             transform.position = _position;
         }
     }
