@@ -17,6 +17,7 @@ public class PhysicBody : MonoBehaviour
     private Vector3 _gravity;
     private Vector3 _torque; 
     public Vector3 initialAngularVelocity = Vector3.zero;
+    private Vector3 angularAcceleration;
     private Quaternion _rotation;
     public float rotationalInertia = 1.0f;
     //public float damping = 1.0f;
@@ -60,6 +61,12 @@ public class PhysicBody : MonoBehaviour
         {
             //rebond
             _velocity = conservationRebond * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal); 
+            
+            Vector3 r = obstacle.transform.position - transform.position; // vecteur R depuis le centre de masse vers le point de contacte
+            Vector3 appliedForce = -normal * Vector3.Dot(_velocity, normal); // force resultante de la collision
+            Vector3 torque = Vector3.Cross(r, appliedForce);
+            
+            AddTorque(torque);//ajout de la torque pour impacter la velocité angulaire
             
             //on sort l'objet de l'obstacle
             float penetrationNormal = Vector3.Dot(profondeur, normal);
@@ -133,8 +140,11 @@ public class PhysicBody : MonoBehaviour
     }
 
     void ApplyTorque()
-    {
-        initialAngularVelocity += _torque / rotationalInertia * Time.deltaTime;
+    { 
+        angularAcceleration = _torque/rotationalInertia;
+       
+        initialAngularVelocity += angularAcceleration * Time.deltaTime; // Maj de la vitesse angulaire
+        
       
     }
 
