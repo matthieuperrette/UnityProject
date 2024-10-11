@@ -48,8 +48,11 @@ public class CollisionManager : MonoBehaviour
         _needToProcess.Add((obj, body, collisioner));
     }
     
+    
     Vector3 CalculateContactPoint(Vector3 minX, Vector3 maxX, Vector3 minY, Vector3 maxY, Vector3 normal)
     {
+        //fonction redige a partir de ChatGPT, modèle de langage développé par OpenAI
+        //entree : calcul le point de contact entre deux AABB en fonction de ce code : "code de la collision entre deux AABB voir ligne 150 a 193"
         Vector3 pointDeContact = Vector3.zero;
 
         // Pour chaque axe (X, Y, Z), on choisit soit le min soit le max selon la normale
@@ -87,6 +90,7 @@ public class CollisionManager : MonoBehaviour
         Vector3 min = aabb.GetMin();
         Vector3 max = aabb.GetMax();
         
+        //idee de clamp avec ce site https://gdbooks.gitbooks.io/3dcollisions/content/Chapter1/closest_point_aabb.html
         float x = Mathf.Clamp(point.x, min.x, max.x);
         float y = Mathf.Clamp(point.y, min.y, max.y);
         float z = Mathf.Clamp(point.z, min.z, max.z);
