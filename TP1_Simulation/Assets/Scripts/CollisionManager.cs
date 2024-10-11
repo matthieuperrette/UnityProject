@@ -47,6 +47,33 @@ public class CollisionManager : MonoBehaviour
     {
         _needToProcess.Add((obj, body, collisioner));
     }
+    
+    Vector3 CalculateContactPoint(Vector3 minX, Vector3 maxX, Vector3 minY, Vector3 maxY, Vector3 normal)
+    {
+        Vector3 pointDeContact = Vector3.zero;
+
+        // Pour chaque axe (X, Y, Z), on choisit soit le min soit le max selon la normale
+        if (normal.x != 0)
+        {
+            pointDeContact.x = normal.x > 0 ? maxX.x : minX.x;
+            pointDeContact.y = Mathf.Clamp(pointDeContact.y, Mathf.Max(minX.y, minY.y), Mathf.Min(maxX.y, maxY.y));
+            pointDeContact.z = Mathf.Clamp(pointDeContact.z, Mathf.Max(minX.z, minY.z), Mathf.Min(maxX.z, maxY.z));
+        }
+        else if (normal.y != 0)
+        {
+            pointDeContact.y = normal.y > 0 ? maxX.y : minX.y;
+            pointDeContact.x = Mathf.Clamp(pointDeContact.x, Mathf.Max(minX.x, minY.x), Mathf.Min(maxX.x, maxY.x));
+            pointDeContact.z = Mathf.Clamp(pointDeContact.z, Mathf.Max(minX.z, minY.z), Mathf.Min(maxX.z, maxY.z));
+        }
+        else if (normal.z != 0)
+        {
+            pointDeContact.z = normal.z > 0 ? maxX.z : minX.z;
+            pointDeContact.x = Mathf.Clamp(pointDeContact.x, Mathf.Max(minX.x, minY.x), Mathf.Min(maxX.x, maxY.x));
+            pointDeContact.y = Mathf.Clamp(pointDeContact.y, Mathf.Max(minX.y, minY.y), Mathf.Min(maxX.y, maxY.y));
+        }
+
+        return pointDeContact;
+    }
 
     bool AABBTest(Vector3 max1, Vector3 min1, Vector3 max2, Vector3 min2)
     {
@@ -151,15 +178,15 @@ public class CollisionManager : MonoBehaviour
                             normal = new Vector3(0, 0, maxX.z > minY.z ? 1 : -1);  // Normale sur l'axe Z
                         }
                         _dejaCalcule.Add((objXId, objYId));
-                        
+                        Vector3 pointContact = CalculateContactPoint(minX, maxX, minY, maxY, normal);
                         if (!objYBody.isKinematic) //X est forcement non kinematic
                         {
                             profondeur = profondeur / 2; //les deux objets doivent se repousser
-                            objYBody.Collision(objX, -normal, profondeur);
+                            objYBody.Collision(objX, -normal, profondeur, pointContact);
                             
                         }
 
-                        objXBody.Collision(objY, normal, profondeur);
+                        objXBody.Collision(objY, normal, profondeur, pointContact);
                         continue;
                     }
                 }
@@ -212,19 +239,19 @@ public class CollisionManager : MonoBehaviour
                             if (!tempObjYBody.isKinematic) 
                             {
                                 profondeur = profondeur / 2; //les deux objets doivent se repousser
-                                tempObjYBody.Collision(tempObjX, -normal, profondeur);
+                                tempObjYBody.Collision(tempObjX, -normal, profondeur, pointPlusProche);
                             }
-                            tempObjXBody.Collision(tempObjY, normal, profondeur);
+                            tempObjXBody.Collision(tempObjY, normal, profondeur, pointPlusProche);
                         }
                         else
                         {
                             if (!tempObjXBody.isKinematic) 
                             {
                                 profondeur = profondeur / 2; //les deux objets doivent se repousser
-                                tempObjXBody.Collision(tempObjY, -normal, profondeur);
+                                tempObjXBody.Collision(tempObjY, -normal, profondeur, pointPlusProche);
                             
                             }
-                            tempObjYBody.Collision(tempObjX, normal, profondeur);
+                            tempObjYBody.Collision(tempObjX, normal, profondeur, pointPlusProche);
                         }
                     }
                     _dejaCalcule.Add((objXId, objYId));
@@ -233,31 +260,35 @@ public class CollisionManager : MonoBehaviour
                 
                 if (objXBody.GetCollisionType() == "sphere" && objYBody.GetCollisionType() == "sphere")
                 {
-                    SphereCollisioner sphereCol1 = (SphereCollisioner)objYcollisioner;
-                    SphereCollisioner sphereCol2 = (SphereCollisioner)objXcollisioner;
+                    SphereCollisioner sphereColY = (SphereCollisioner)objYcollisioner;
+                    SphereCollisioner sphereColX = (SphereCollisioner)objXcollisioner;
+                    
                     //Pas fait cas non applicable dans notre jeu aucune sphere existe en même temps
                     
                     float dist_centre =  (objXcollisioner.transform.position - objYcollisioner.transform.position).magnitude; 
                    
-                    float diff_rayon =  sphereCol2.GetRadius() + sphereCol1.GetRadius();
+                    float diff_rayon =  sphereColX.GetRadius() + sphereColY.GetRadius();
                     print("Distance des centre"+dist_centre + "difference de rayon"+ diff_rayon +"\n");
                     float prof = 0.0f;
                     if ((dist_centre * dist_centre) <= (diff_rayon * diff_rayon))
                     {
-                        prof  = sphereCol1.GetRadius() - sphereCol2.GetRadius();
+                        prof  = sphereColY.GetRadius() - sphereColX.GetRadius();
                         profondeur = new Vector3(prof,prof,prof);
-                       
+                        
                         normal = objXcollisioner.transform.position - objYcollisioner.transform.position;
                         normal = normal.normalized;
+                        
+                        Vector3 pointContactSphereY = objXcollisioner.transform.position - normal * sphereColY.GetRadius();
+                        Vector3 pointContactSphereX = objYcollisioner.transform.position + normal * sphereColX.GetRadius();
+
                         
                         if (!objXBody.isKinematic) 
                         {   profondeur = profondeur / 2;
                              //les deux objets doivent se repousser
-                            objXBody.Collision(objY, -normal, profondeur);
+                            objXBody.Collision(objY, -normal, profondeur, pointContactSphereX);
                         }
-                        objYBody.Collision(objX, normal, profondeur);
+                        objYBody.Collision(objX, normal, profondeur, pointContactSphereY);
                         _dejaCalcule.Add((objXId, objYId));
-                        print("Collision détectée asdsfdsafa");
                     }
                 }
                 

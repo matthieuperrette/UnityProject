@@ -1,5 +1,7 @@
 //using System.Collections;
 //using System.Collections.Generic;
+
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -15,10 +17,12 @@ public class PhysicBody : MonoBehaviour
     private Vector3 _forces = Vector3.zero;
     public Vector3 forceAppliquees = Vector3.zero; //force en dehors des forces physiques
     private Vector3 _gravity;
-    private Vector3 _torque; 
+    private Vector3 _torque;
+    public Vector3 torqueAppliquees = Vector3.zero;
+    private Vector3 _angularVelocity = Vector3.zero;
     public Vector3 initialAngularVelocity = Vector3.zero;
-    private Vector3 angularAcceleration;
-    private Quaternion _rotation;
+    private Vector3 _angularAcceleration;
+    private Vector3 _rotation;
     public float rotationalInertia = 1.0f;
     //public float damping = 1.0f;
     private string _collisionType;
@@ -35,6 +39,7 @@ public class PhysicBody : MonoBehaviour
         _parent = gameObject;
         _position = _parent.transform.position;
         _velocity = initialVelocity;
+        _angularVelocity = initialAngularVelocity;
         
         //on retiens quel type de collisioner est present
         if (_parent.GetComponent<AABBCollisioner>() != null)
@@ -49,7 +54,7 @@ public class PhysicBody : MonoBehaviour
     public UnityEvent<GameObject> onCollision;
 
 
-    public void Collision(GameObject obstacle, Vector3 normal, Vector3 profondeur)
+    public void Collision(GameObject obstacle, Vector3 normal, Vector3 profondeur, Vector3 pointDeContact)
     {   
         if (onCollision != null)
         {
@@ -60,13 +65,14 @@ public class PhysicBody : MonoBehaviour
         if (!isKinematic)
         {
             //rebond
+            Vector3 velocityAvant = _velocity;
             _velocity = conservationRebond * (_velocity - (2*Vector3.Dot(normal, _velocity))*normal); 
             
-            Vector3 r = obstacle.transform.position - transform.position; // vecteur R depuis le centre de masse vers le point de contacte
-            Vector3 appliedForce = -normal * Vector3.Dot(_velocity, normal); // force resultante de la collision
-            Vector3 torque = Vector3.Cross(r, appliedForce);
+            Vector3 r = pointDeContact - transform.position; // vecteur R depuis le centre de masse vers le point de contacte
+            Vector3 forceResultante = (velocityAvant - _velocity) * mass; // force resultante de la collision
+            Vector3 torque = Vector3.Cross(r, forceResultante);
             
-            AddTorque(torque);//ajout de la torque pour impacter la velocité angulaire
+            _torque += torque;//ajout de la torque pour impacter la velocité angulaire
             
             //on sort l'objet de l'obstacle
             float penetrationNormal = Vector3.Dot(profondeur, normal);
@@ -97,6 +103,11 @@ public class PhysicBody : MonoBehaviour
     public void AjoutForce(Vector3 force)
     {
         forceAppliquees += force;
+    }
+    
+    public void AjoutTorque(Vector3 torque)
+    {
+        torqueAppliquees += torque;
     }
 
      void Frottement(Vector3 forceNormal, Vector3 normalSurface)
@@ -139,28 +150,14 @@ public class PhysicBody : MonoBehaviour
         _forces += dynamicFrictionForce;
     }
 
-    void ApplyTorque()
-    { 
-        angularAcceleration = _torque/rotationalInertia;
-       
-        initialAngularVelocity += angularAcceleration * Time.deltaTime; // Maj de la vitesse angulaire
-        
-      
-    }
-
-    void ApplyRotation()
+    void calculRotation()
     {
-        ApplyTorque();
-        Quaternion deltaRotation = Quaternion.Euler(initialAngularVelocity * Time.deltaTime);
-        transform.rotation = deltaRotation * transform.rotation;
-        print("Rotation changed" +  transform.rotation);
-
+        _angularAcceleration = _torque/rotationalInertia;
+        _rotation = _rotation + _angularVelocity * Time.deltaTime +
+                    (_acceleration * (Time.deltaTime * Time.deltaTime)) / 2;
+        _angularVelocity += _angularAcceleration * Time.deltaTime; // Maj de la vitesse angulaire
     }
-
-    public void AddTorque(Vector3 torque)
-    {
-        _torque += torque;
-    }
+    
     void CalculMouvement()
     {
         _forces += _gravity; //force normal et frottement ajoute dans le cas de collision
@@ -168,10 +165,10 @@ public class PhysicBody : MonoBehaviour
         _position = _position + _velocity * Time.deltaTime +
                     (_acceleration * (Time.deltaTime * Time.deltaTime)) / 2;
         _velocity = _velocity + _acceleration * Time.deltaTime;
-        
    
-       //réinitialisation des forces (on laisse juste celles ajoutees en ehors de la physique)
-        _forces = forceAppliquees; 
+       //réinitialisation des forces (on laisse juste celles ajoutees en dehors de la physique)
+        _forces = forceAppliquees;
+        _torque = torqueAppliquees;
     }
     
 // Update is called once per frame
@@ -180,8 +177,10 @@ public class PhysicBody : MonoBehaviour
         if (!isKinematic)
         {
             CalculMouvement();
-            ApplyRotation();
+            calculRotation();
             transform.position = _position;
+            transform.rotation = Quaternion.Euler(_rotation);
+            //print(_parent.name + "Rotation changed" +  _rotation);
         }
     }
 }
