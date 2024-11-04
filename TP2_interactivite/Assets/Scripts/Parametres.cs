@@ -64,10 +64,4 @@ public class Parametres : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(resoDrop);
     }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
