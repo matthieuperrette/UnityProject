@@ -78,6 +78,17 @@ public class Commandes : MonoBehaviour
         
     }
 
+    private void initialiseTexts()
+    {
+        espaceClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Jump + "Clavier", (int)KeyCode.Space)).ToString();
+        rueeClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Dash + "Clavier", (int)KeyCode.LeftShift)).ToString();
+        droiteClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Right + "Clavier", (int)KeyCode.D)).ToString();
+        gaucheClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Left + "Clavier", (int)KeyCode.A)).ToString();
+        espaceManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Jump + "Manette", (int)KeyCode.JoystickButton0)).ToString();
+        rueeManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Dash + "Manette", (int)KeyCode.JoystickButton2)).ToString();
+        stickManette.text = PlayerPrefs.GetString("Joystick", "LeftStick");
+    }
+
     public void changeButton(KeyCode key)
     {
         Text toModify = espaceClavier;//trash
@@ -117,6 +128,7 @@ public class Commandes : MonoBehaviour
     void Start()
     {
         parent = gameObject;
+        initialiseTexts();
     }
 
     // Update is called once per frame

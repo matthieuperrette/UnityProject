@@ -25,7 +25,7 @@ public class InputManager : MonoBehaviour
         joueursInputs[0].initialise();
         joueursInputs[1].initialise();
     }
-
+    
     public void ReassignKey(int playerId, Actions action, KeyCode newKey, bool manette)
     {
         if (manette)
@@ -71,8 +71,19 @@ public class JoueursInputs
     private List<KeyCode> inputsManette = new List<KeyCode>();
 
     private StickControl _axis;
-    
-    public void setAxis(StickControl axis){ _axis = axis; }
+
+    public void setAxis(StickControl axis)
+    {
+        _axis = axis;
+        if (axis == Gamepad.current.leftStick)
+        {
+            PlayerPrefs.SetString("Joystick", "LeftStick");
+        }
+        else
+        {
+            PlayerPrefs.SetString("Joystick", "RightStick");
+        }
+    }
     public StickControl getAxis(){ return _axis; }
     public void setManette(bool value){ manette = value; }
     public bool getManette(){ return manette; }
@@ -86,29 +97,37 @@ public class JoueursInputs
         return inputsManette[(int)action];
         
     }
-
+    
     public void setInputClavier(Actions action, KeyCode newKey)
     {
         inputsClavier[(int)action] = newKey;
+        PlayerPrefs.SetInt(action.ToString() + "Clavier", (int)inputsClavier[(int)action]);
+        PlayerPrefs.Save();
     }
     public void setInputManette(Actions action, KeyCode newKey)
     {
         inputsManette[(int)action] = newKey;
+        PlayerPrefs.SetInt(action.ToString() + "Manette", (int)inputsManette[(int)action]);
+        PlayerPrefs.Save();
     }
     
     public void initialise()
     {
-        inputsClavier.Add(KeyCode.Space);
-        inputsClavier.Add(KeyCode.A);
-        inputsClavier.Add(KeyCode.D);
-        inputsClavier.Add(KeyCode.LeftShift);
+        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Jump+ "Clavier", (int)KeyCode.Space));
+        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Left+ "Clavier", (int)KeyCode.A));
+        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Right+ "Clavier", (int)KeyCode.D));
+        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Dash+ "Clavier", (int)KeyCode.LeftShift));
 
         //Left et Right pour la manette sont gere a part
-        inputsManette.Add(KeyCode.JoystickButton0);
+        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Jump+ "Manette", (int)KeyCode.JoystickButton0));
         inputsManette.Add(0);
         inputsManette.Add(0);
-        inputsManette.Add(KeyCode.JoystickButton2);
-        _axis = Gamepad.current.leftStick;
+        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Dash+ "Manette", (int)KeyCode.JoystickButton2));
+        string stick = PlayerPrefs.GetString("Joystick", "LeftStick");
+        if(stick == "LeftStick")
+            _axis = Gamepad.current.leftStick;
+        else
+            _axis = Gamepad.current.rightStick;
     }
 }
 

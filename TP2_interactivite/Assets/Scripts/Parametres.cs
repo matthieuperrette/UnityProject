@@ -56,13 +56,9 @@ public class Parametres : MonoBehaviour
     
     public void Commande(int joueur)
     {
-        print("first");
         commandesGO.SetActive(true);
-        print("second");
         parent.SetActive(false);
-        print("third");
         commandeCompo.setJoueur(joueur);
-        print("end");
     }
 
     public void setResolution(int resolutionIndex)
