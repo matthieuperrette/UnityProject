@@ -9,24 +9,23 @@ public class MenuPrincipal : MonoBehaviour
 {
     //tutoriel https://www.youtube.com/watch?v=4LkiX_XioXg&list=PLUWxWDlz8PYKnrd27LTqOxL2lr3KhEVRT&index=19
     //très interessant pour apprendre a utilisé l'UI et faire le début du menu
-    private bool _isMenuPrincipal = true;
-    public string niveauALance;
-    public string choixPersos;
     public GameObject parametres;
     public GameObject menuPrincipal;
-    public GameObject startButton;
+    public GameObject choixPersos;
     
     public void StartGame()
     {
-        if (_isMenuPrincipal)
-        {
-            _isMenuPrincipal = false;
-            SceneManager.LoadScene(choixPersos);
-        }
-        else
-        {
-            SceneManager.LoadScene(niveauALance);
-        }
+        choixPersos.SetActive(true);
+        menuPrincipal.SetActive(false);
+    }
+    public void backToMenu()
+    {
+        SceneManager.LoadScene("MenuPrincipal");
+    }
+    public void continueGame()
+    {
+        menuPrincipal.SetActive(false);
+        Time.timeScale = 1;
     }
     public void Settings()
     {

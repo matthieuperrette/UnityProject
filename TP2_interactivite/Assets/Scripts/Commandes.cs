@@ -13,7 +13,7 @@ public class Commandes : MonoBehaviour
     private GameObject parent;
     public GameObject parametres, pressKeyGO;
     public PressKey pressKey;
-    public Text espaceClavier, rueeClavier, droiteClavier, gaucheClavier, espaceManette, rueeManette, stickManette;
+    public Text espaceClavier, rueeClavier, droiteClavier, gaucheClavier, espaceManette, rueeManette, stickManette, echapeClavier, echapeManette;
 
     public void setJoueur(int joueur)
     {
@@ -70,6 +70,16 @@ public class Commandes : MonoBehaviour
                 parent.SetActive(false);
                 pressKeyGO.SetActive(true);
                 return;
+            case 7:
+                print("echape clavier");
+                action = Actions.Escape;
+                manette = false;
+                break;
+            case 8:
+                print("echape manette");
+                action = Actions.Escape;
+                manette = true;
+                break;
         }
 
         pressKey.setKey(joueur, action, manette);
@@ -78,15 +88,17 @@ public class Commandes : MonoBehaviour
         
     }
 
-    private void initialiseTexts()
+    public void initialiseTexts()
     {
-        espaceClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Jump + "Clavier", (int)KeyCode.Space)).ToString();
-        rueeClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Dash + "Clavier", (int)KeyCode.LeftShift)).ToString();
-        droiteClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Right + "Clavier", (int)KeyCode.D)).ToString();
-        gaucheClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Left + "Clavier", (int)KeyCode.A)).ToString();
-        espaceManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Jump + "Manette", (int)KeyCode.JoystickButton0)).ToString();
-        rueeManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Dash + "Manette", (int)KeyCode.JoystickButton2)).ToString();
-        stickManette.text = PlayerPrefs.GetString("Joystick", "LeftStick");
+        espaceClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Jump + "Clavier" + joueur, (int)KeyCode.Space)).ToString();
+        rueeClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Dash + "Clavier" + joueur, (int)KeyCode.LeftShift)).ToString();
+        droiteClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Right + "Clavier" + joueur, (int)KeyCode.D)).ToString();
+        gaucheClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Left + "Clavier" + joueur, (int)KeyCode.A)).ToString();
+        espaceManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Jump + "Manette" + joueur, (int)KeyCode.JoystickButton0)).ToString().Substring(9);
+        rueeManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Dash + "Manette" + joueur, (int)KeyCode.JoystickButton2)).ToString().Substring(9);
+        stickManette.text = PlayerPrefs.GetString("Joystick" + joueur, "LeftStick");
+        echapeManette.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Escape + "Manette" + joueur, (int)KeyCode.JoystickButton3)).ToString().Substring(9);
+        echapeClavier.text = ((KeyCode)PlayerPrefs.GetInt(Actions.Escape + "Clavier" + joueur, (int)KeyCode.Escape)).ToString();
     }
 
     public void changeButton(KeyCode key)
@@ -115,6 +127,13 @@ public class Commandes : MonoBehaviour
                 toModify = rueeManette;
                 value = value.Substring(9);
                 break;
+            case 7:
+                toModify = echapeClavier;
+                break;
+            case 8:
+                toModify = echapeManette;
+                value = value.Substring(9);
+                break;
         }
         toModify.text = value;
     }
@@ -128,7 +147,6 @@ public class Commandes : MonoBehaviour
     void Start()
     {
         parent = gameObject;
-        initialiseTexts();
     }
 
     // Update is called once per frame
