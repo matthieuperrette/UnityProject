@@ -1,0 +1,127 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.UI;
+
+public class Commandes : MonoBehaviour
+{
+    private int joueur;
+    private int _actionCode;
+    private GameObject _button;
+    private Actions action;
+    private GameObject parent;
+    public GameObject parametres, pressKeyGO;
+    public PressKey pressKey;
+    public Text espaceClavier, rueeClavier, droiteClavier, gaucheClavier, espaceManette, rueeManette, stickManette;
+
+    public void setJoueur(int joueur)
+    {
+        this.joueur = joueur;
+    }
+
+    public void retour()
+    {
+        
+        parent.SetActive(false);
+        parametres.SetActive(true);
+    }
+    
+    public void CommandesButton(int actionCode)
+    {
+        _actionCode = actionCode;
+        action = Actions.Jump; //trash
+        bool manette = false;// trash
+        switch (actionCode)
+        {
+            case 0:
+                print("espace clavier");
+                action = Actions.Jump;
+                manette = false;
+                break;
+            case 1:
+                print("ruee clavier");
+                action = Actions.Dash;
+                manette = false;
+                break;
+            case 2:
+                print("droite clavier");
+                action = Actions.Right;
+                manette = false;
+                break;
+            case 3:
+                print("gauche clavier");
+                action = Actions.Left;
+                manette = false;
+                break;
+            case 4:
+                print("espace manette");
+                action = Actions.Jump;
+                manette = true;
+                break;
+            case 5:
+                print("ruee manette");
+                action = Actions.Dash;
+                manette = true;
+                break;
+            case 6:
+                print("stick manette");
+                pressKey.setStick(joueur);
+                parent.SetActive(false);
+                pressKeyGO.SetActive(true);
+                return;
+        }
+
+        pressKey.setKey(joueur, action, manette);
+        parent.SetActive(false);
+        pressKeyGO.SetActive(true);
+        
+    }
+
+    public void changeButton(KeyCode key)
+    {
+        Text toModify = espaceClavier;//trash
+        string value = key.ToString();
+        switch (_actionCode)
+        {
+            case 0:
+                toModify = espaceClavier;
+                break;
+            case 1:
+                toModify = rueeClavier;
+                break;
+            case 2:
+                toModify = droiteClavier;
+                break;
+            case 3:
+                toModify = gaucheClavier;
+                break;
+            case 4:
+                toModify = espaceManette;
+                value = value.Substring(9);
+                break;
+            case 5:
+                toModify = rueeManette;
+                value = value.Substring(9);
+                break;
+        }
+        toModify.text = value;
+    }
+    
+    public void changeAxis(StickControl stick)
+    {
+        stickManette.text = stick.name;
+    }
+    
+    // Start is called before the first frame update
+    void Start()
+    {
+        parent = gameObject;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
