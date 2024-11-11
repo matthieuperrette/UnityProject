@@ -11,15 +11,19 @@ public class GameManager : MonoBehaviour
     public GameObject pauseMenu;
     public GameObject UiGame;
     public InputManager inputManager;
-    public GameObject winerJ1, winerJ2;
+    public GameObject winerJ1, winerJ2, endPanel;
     public float time = 0;
     public Text timerJ1,timerJ2;
-    public bool j1finish, j2finish;
+    private bool j1finish, j2finish;
     // Start is called before the first frame update
     void Start()
     {
+        Time.timeScale = 1;
         timerJ1.text = "00:00";
         timerJ2.text = "00:00";
+        winerJ1.SetActive(false);
+        winerJ1.SetActive(false);
+        winerJ1.SetActive(false);
     }
 
     private void finish(int joueur)
@@ -34,6 +38,8 @@ public class GameManager : MonoBehaviour
             winerJ2.SetActive(true);
             j2finish = true;
         }
+        endPanel.SetActive(true);
+        Time.timeScale = 0;
     }
 
     // Update is called once per frame

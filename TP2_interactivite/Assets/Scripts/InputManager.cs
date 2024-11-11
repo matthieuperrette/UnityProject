@@ -102,6 +102,7 @@ public class InputManager : MonoBehaviour
 public class StaticInfos : MonoBehaviour
 {
     public static List<bool> joueursManettes= new List<bool>();
+    public static int IA;
 }
 
 public class JoueursInputs

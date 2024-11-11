@@ -21,6 +21,7 @@ public class MenuPrincipal : MonoBehaviour
     }
     public void backToMenu()
     {
+        Time.timeScale = 0;
         SceneManager.LoadScene("MenuPrincipal");
     }
     public void continueGame()

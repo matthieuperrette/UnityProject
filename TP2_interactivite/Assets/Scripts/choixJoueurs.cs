@@ -27,6 +27,11 @@ public class choixJoueurs : MonoBehaviour
         menu.SetActive(true);
         parent.SetActive(false);
     }
+
+    public void IA(int value)
+    {
+        StaticInfos.IA = value;
+    }
     
     public void validate()
     {
