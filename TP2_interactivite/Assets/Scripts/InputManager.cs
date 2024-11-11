@@ -174,11 +174,23 @@ public class JoueursInputs
     }
     public void initialise()
     {
-        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Jump+ "Clavier" + joueur, (int)KeyCode.Space));
-        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Left+ "Clavier" + joueur, (int)KeyCode.A));
-        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Right+ "Clavier" + joueur, (int)KeyCode.D));
-        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Dash+ "Clavier" + joueur, (int)KeyCode.LeftShift));
-        inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Escape+ "Clavier" + joueur, (int)KeyCode.Escape));
+        if (joueur == 0)
+        {
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Jump+ "Clavier" + joueur, (int)KeyCode.Space));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Left+ "Clavier" + joueur, (int)KeyCode.A));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Right+ "Clavier" + joueur, (int)KeyCode.D));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Dash+ "Clavier" + joueur, (int)KeyCode.LeftShift));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Escape+ "Clavier" + joueur, (int)KeyCode.Escape));
+        }
+        else
+        {
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Jump+ "Clavier" + joueur, (int)KeyCode.RightControl));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Left+ "Clavier" + joueur, (int)KeyCode.LeftArrow));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Right+ "Clavier" + joueur, (int)KeyCode.RightArrow));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Dash+ "Clavier" + joueur, (int)KeyCode.RightShift));
+            inputsClavier.Add((KeyCode)PlayerPrefs.GetInt(Actions.Escape+ "Clavier" + joueur, (int)KeyCode.Escape));
+        }
+        
 
 
         //Left et Right pour la manette sont gere a part

@@ -12,6 +12,7 @@ public class MenuPrincipal : MonoBehaviour
     public GameObject parametres;
     public GameObject menuPrincipal;
     public GameObject choixPersos;
+    public GameObject UiGame;
     
     public void StartGame()
     {
@@ -24,8 +25,9 @@ public class MenuPrincipal : MonoBehaviour
     }
     public void continueGame()
     {
-        menuPrincipal.SetActive(false);
         Time.timeScale = 1;
+        UiGame.SetActive(true);
+        menuPrincipal.SetActive(false);
     }
     public void Settings()
     {
