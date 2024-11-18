@@ -5,7 +5,7 @@ using UnityEngine;
 public class Unit : MonoBehaviour
 {
     public Transform target;
-    private float speed = 1;
+    private float speed = 2;
 
     private Vector2[] path;
     int targetIndex;
@@ -43,6 +43,27 @@ public class Unit : MonoBehaviour
             yield return null;
         }
         
+    }
+
+    void OnDrawGizmos()
+    {
+        if (path!=null)
+        {
+            for (int i = targetIndex; i < path.Length; i++)
+            {
+                Gizmos.color = Color.black;
+                Gizmos.DrawLine(  path[i],Vector2.one);
+                if (i==targetIndex)
+                {
+                    Gizmos.DrawLine(transform.position,path[i] );
+                }
+                else
+                {
+                    Gizmos.DrawLine(path[i-1],path[i]);
+                }
+                
+            }
+        }
     }
 
 }
