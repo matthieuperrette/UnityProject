@@ -16,14 +16,39 @@ public class GameManager : MonoBehaviour
     public Text timerJ1,timerJ2;
     private bool j1finish, j2finish;
     // Start is called before the first frame update
+    
+    public Rigidbody2D player1Rb;
+    public Rigidbody2D player2Rb;
+    public bool isDashingJ1 = false;
+    public bool isDashingJ2 = false;
+    public float moveSpeed = 5f;
+    public float dashSpeed = 15f;
+    public float dashDuration = 0.2f;
+    public float dashTime = 0f;
+    public float jumpForce = 10f;
+    
+    public static GameManager Instance { get; private set; }
+    private void Awake() 
+    { 
+        // If there is an instance, and it's not me, delete myself.
+    
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+    }
     void Start()
     {
         Time.timeScale = 1;
         timerJ1.text = "00:00";
         timerJ2.text = "00:00";
         winerJ1.SetActive(false);
-        winerJ1.SetActive(false);
-        winerJ1.SetActive(false);
+        winerJ2.SetActive(false);
+        endPanel.SetActive(false);
     }
 
     private void finish(int joueur)
@@ -54,17 +79,36 @@ public class GameManager : MonoBehaviour
         //inputManager.ReassignManette(0, true); // change le joueur manette / clavier
         
         //utilisation de l'input manager pour le joueur 0
-        if(inputManager.isPressed(0, Actions.Jump))
+        if(inputManager.isPressed(0, Actions.Jump)){
             print("Jump 1");
+            Jump(player1Rb);}
+        // condition du dash 
+     
         
-        if(inputManager.isPressed(0, Actions.Dash))
-            print("Dash 1");
-        
-        if(inputManager.isPressed(0, Actions.Left))
-            print("Left 1");
-        
-        if(inputManager.isPressed(0, Actions.Right))
+        if (inputManager.isPressed(0, Actions.Dash) && dashTime <= 0f && !isDashingJ1)
+        {
+           
+              print("Dash 1");
+                dashTime = dashDuration;
+                Dash(player1Rb, inputManager.isPressed(0,Actions.Right)? 1:-1, ref isDashingJ1) ;
+                
+            
+        }
+            
+
+
+        if (inputManager.isPressed(0, Actions.Left))
+        {
+             print("Left 1");
+             MoveLeft(player1Rb);
+        }
+
+        if (inputManager.isPressed(0, Actions.Right))
+        { 
             print("Right 1");
+            MoveRight(player1Rb);
+        }
+           
 
         if (inputManager.isPressed(0, Actions.Escape))
         {
@@ -74,19 +118,39 @@ public class GameManager : MonoBehaviour
             //UiGame.SetActive(false);
             EventSystem.current.SetSelectedGameObject(null);
         }
+
+
+        if (inputManager.isPressed(1, Actions.Jump))
+        {
+             print("Jump 2");
+             Jump(player2Rb);
+        }
+
+
+        if (inputManager.isPressed(1, Actions.Dash) && dashTime <= 0f && !isDashingJ2)
+        {
+           
+            print("Dash 1");
+            dashTime = dashDuration;
+            Dash(player1Rb, inputManager.isPressed(0,Actions.Right)? 1:-1, ref isDashingJ2 ) ;
+                
             
-        
-        if(inputManager.isPressed(1, Actions.Jump))
-            print("Jump 2");
-        
-        if(inputManager.isPressed(1, Actions.Dash))
-            print("Dash 2");
-        
-        if(inputManager.isPressed(1, Actions.Left))
-            print("Left 2");
-        
-        if(inputManager.isPressed(1, Actions.Right))
-            print("Right 2");
+        }
+
+
+        if (inputManager.isPressed(1, Actions.Left))
+        {
+              print("Left 2");
+              MoveLeft(player2Rb);
+        }
+
+
+        if (inputManager.isPressed(1, Actions.Right))
+        {
+                 print("Right 2");
+                 MoveRight(player2Rb);
+        }
+       
 
         if (inputManager.isPressed(1, Actions.Escape))
         {
@@ -98,5 +162,47 @@ public class GameManager : MonoBehaviour
         }
             
         
+    }
+
+   
+    void MoveLeft(Rigidbody2D rb)
+    {
+        print("move left");
+        rb.velocity = new Vector2(-moveSpeed, rb.velocity.y);
+    }
+
+    void MoveRight(Rigidbody2D rb)
+    {
+        print("Move Right");
+        rb.velocity = new Vector2(moveSpeed, rb.velocity.y);
+        
+    }
+
+    void Jump(Rigidbody2D rb)
+    {
+        if (Mathf.Abs(rb.velocity.y) < 0.001f)
+        {
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
+    }
+
+    void Dash(Rigidbody2D rb, int direction, ref bool isDashing)
+    {
+        if (isDashing )
+        {
+              
+               dashTime -= Time.deltaTime;
+               rb.velocity = new Vector2(dashSpeed * direction, rb.velocity.y);
+               if (dashTime <= 0f)
+               {
+                   isDashing = false;
+               }
+        }
+
+     
+      
+        // Applique le dash dans la direction
+                                                                        
+                                                                                                                     
     }
 }
