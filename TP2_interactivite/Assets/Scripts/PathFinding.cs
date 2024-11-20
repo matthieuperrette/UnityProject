@@ -60,9 +60,14 @@ public class PathFinding : MonoBehaviour
               neighbour.hCost = getDistance(neighbour, targetNode);
               neighbour.parent = currentNode;
               // ajout des voisins dans le open set
+              
               if (!openSet.Contains(neighbour))
               {
                 openSet.Add(neighbour);
+              }
+              else
+              {
+                openSet.UpdateItem(neighbour);
               }
             }
         

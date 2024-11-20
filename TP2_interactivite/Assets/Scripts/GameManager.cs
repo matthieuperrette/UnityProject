@@ -26,6 +26,8 @@ public class GameManager : MonoBehaviour
     public float dashDuration = 0.2f;
     public float dashTime = 0f;
     public float jumpForce = 10f;
+    public Target target;
+    
     
     public static GameManager Instance { get; private set; }
     private void Awake() 
@@ -50,23 +52,37 @@ public class GameManager : MonoBehaviour
         winerJ2.SetActive(false);
         endPanel.SetActive(false);
     }
-
+    
+    
+    // ReSharper disable Unity.PerformanceAnalysis
     private void finish(int joueur)
     {
         if (joueur == 0)
         {
             winerJ1.SetActive(true);
             j1finish = true;
+            Debug.Log("Joueur 1 a gagné");
         }
         if (joueur == 1)
         {
             winerJ2.SetActive(true);
             j2finish = true;
+            Debug.Log("Joueur 2 a gagné");
         }
+
+        if (joueur == 2)
+        {
+            Debug.Log("Les Seekers ont gagné !");
+            endPanel.SetActive(true);
+            Time.timeScale = 0;  
+        }
+        print("Fin de la partie");
         endPanel.SetActive(true);
         Time.timeScale = 0;
     }
-
+    
+    
+    
     // Update is called once per frame
     void FixedUpdate()
     {
@@ -75,6 +91,25 @@ public class GameManager : MonoBehaviour
             timerJ1.text = time.ToString("00:00");
         if(!j2finish)
             timerJ2.text = time.ToString("00:00");
+
+        if (target.playersOnTarget.Count>0   )
+        {
+            Debug.Log(target.playersOnTarget.Count);
+            if (target.playersOnTarget[0].CompareTag("player1"))
+            {
+                finish(0);
+            }
+            if (target.playersOnTarget[0].CompareTag("player2"))
+            {
+                finish(1);
+            }
+        }
+
+        if (target.seekerOnTarget.Count==3)
+        {
+            finish(2);
+        }
+        
         
         //inputManager.ReassignManette(0, true); // change le joueur manette / clavier
         

@@ -5,6 +5,7 @@ using UnityEngine;
 public class Unit : MonoBehaviour
 {
     public Transform target;
+    public Target targetScript;
     private float speed = 2;
 
     private Vector2[] path;
@@ -33,6 +34,12 @@ public class Unit : MonoBehaviour
             if (currentWaypoint.Equals(transform.position))
             {
                 targetIndex ++;
+                if (Vector2.Distance(currentWaypoint, target.position) <2f)
+                {
+                    print("Target found");
+                    targetScript.seekerOnTarget.Add(gameObject);
+              
+                }
                 if (targetIndex >= path.Length)
                 {
                     yield break;
@@ -47,21 +54,19 @@ public class Unit : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        if (path!=null)
+        if (path != null)
         {
             for (int i = targetIndex; i < path.Length; i++)
             {
                 Gizmos.color = Color.black;
-                Gizmos.DrawLine(  path[i],Vector2.one);
-                if (i==targetIndex)
+                if (i == targetIndex)
                 {
-                    Gizmos.DrawLine(transform.position,path[i] );
+                    Gizmos.DrawLine(transform.position, path[i]);
                 }
                 else
                 {
-                    Gizmos.DrawLine(path[i-1],path[i]);
+                    Gizmos.DrawLine(path[i - 1], path[i]);
                 }
-                
             }
         }
     }
