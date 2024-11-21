@@ -8,6 +8,7 @@ TagManager:
   - seeker
   - player1
   - player2
+  - Target
   layers:
   - Default
   - TransparentFX

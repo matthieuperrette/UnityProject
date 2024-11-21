@@ -27,8 +27,10 @@ public class GameManager : MonoBehaviour
     public float dashTime = 0f;
     public float jumpForce = 10f;
     public Target target;
+    private bool gameOver  ;
     
-    
+    public GameObject seekerSpawn;  
+    public Transform spawnPosition1, spawnPosition2; 
     public static GameManager Instance { get; private set; }
     private void Awake() 
     { 
@@ -51,9 +53,27 @@ public class GameManager : MonoBehaviour
         winerJ1.SetActive(false);
         winerJ2.SetActive(false);
         endPanel.SetActive(false);
+        gameOver = false;
+        
+        
+        StartSpawningCycle();
+        print("bot value is"+  StaticInfos.IA);
     }
     
-    
+    public void SpawnSeeker(Transform _position)
+    {
+        if (seekerSpawn != null && StaticInfos.IA != 0)
+        {
+             
+            Instantiate(seekerSpawn, _position.position, Quaternion.identity);
+            
+            Debug.Log($"Object spawned at {_position}");
+        }
+        else
+        {
+            Debug.LogError("Prefab non assigné !");
+        }
+    }
     // ReSharper disable Unity.PerformanceAnalysis
     private void finish(int joueur)
     {
@@ -61,6 +81,7 @@ public class GameManager : MonoBehaviour
         {
             winerJ1.SetActive(true);
             j1finish = true;
+         
             Debug.Log("Joueur 1 a gagné");
         }
         if (joueur == 1)
@@ -76,12 +97,39 @@ public class GameManager : MonoBehaviour
             endPanel.SetActive(true);
             Time.timeScale = 0;  
         }
+
+        gameOver = true;
         print("Fin de la partie");
         endPanel.SetActive(true);
         Time.timeScale = 0;
     }
     
-    
+    public void StartSpawningCycle()
+    {
+        StartCoroutine(SpawnCycle());
+    }
+
+    private IEnumerator SpawnCycle()
+    {
+        while (!gameOver) // Continue jusqu'à la victoire ou défaite
+        {
+            // 1. Spawn IA1
+            SpawnSeeker(spawnPosition1);
+            Debug.Log("IA1 spawnée à " + Time.time + "s");
+
+           
+            yield return new WaitForSeconds(6f);
+
+            // 2. Spawn IA2
+            SpawnSeeker(spawnPosition2); 
+            Debug.Log("IA2 spawnée à " + Time.time + "s");
+
+           
+            yield return new WaitForSeconds(6f);
+        }
+
+        Debug.Log("Le cycle de spawn est terminé !");
+    }
     
     // Update is called once per frame
     void FixedUpdate()

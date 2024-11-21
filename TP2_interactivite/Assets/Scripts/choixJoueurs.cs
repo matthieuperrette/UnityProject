@@ -31,6 +31,7 @@ public class choixJoueurs : MonoBehaviour
     public void IA(int value)
     {
         StaticInfos.IA = value;
+       
     }
     
     public void validate()
