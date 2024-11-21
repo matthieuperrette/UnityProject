@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Prefab non assigné !");
+            Debug.Log("Prefab non assigné !");
         }
     }
     // ReSharper disable Unity.PerformanceAnalysis
