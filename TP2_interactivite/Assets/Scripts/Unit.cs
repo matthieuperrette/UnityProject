@@ -8,9 +8,11 @@ public class Unit : MonoBehaviour
     public Transform target;
     public Target targetScript;
     private float speed = 2;
-
+    private bool isFleeing =false;
     private Vector2[] path;
     int targetIndex;
+    private Transform detectedPlayer;  
+    
 
     void Start()
     {
@@ -66,15 +68,51 @@ public class Unit : MonoBehaviour
                 }
                 currentWaypoint = path[targetIndex];
             }
-            transform.position = Vector2.MoveTowards(transform.position, currentWaypoint, speed * Time.deltaTime);
+            transform.position = Vector2.MoveTowards(transform.position, currentWaypoint, speed*3 * Time.deltaTime);
             yield return null;
         }
         
     }
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.CompareTag("player1") || other.CompareTag("player2"))  
+        {
+            detectedPlayer = other.transform;  
 
+            if (!isFleeing)  
+            {
+                StartCoroutine(FleeFromPlayer(detectedPlayer)); 
+            }
+        }
+    }
+    
+    
+    private IEnumerator FleeFromPlayer(Transform player)
+    {
+        isFleeing = true;
+
+        
+        Vector2 fleeDirection = ((Vector2)transform.position - (Vector2)player.position).normalized;
+
+        float fleeTime = 3f;  
+        float timer = 0;
+
+        while (timer < fleeTime)
+        {
+           
+            
+            transform.position = Vector2.MoveTowards(transform.position, (Vector2)transform.position + fleeDirection, speed * Time.deltaTime);
+
+            timer += Time.deltaTime;
+            yield return null;  
+        }
+
+        isFleeing = false;  
+        PathRequestManager.RequestPath(transform.position, target.position, OnPathfound);  
+    }
     void OnDrawGizmos()
     {
-        /*if (path != null)
+       if (path != null)
         {
             for (int i = targetIndex; i < path.Length; i++)
             {
@@ -88,7 +126,7 @@ public class Unit : MonoBehaviour
                     Gizmos.DrawLine(path[i - 1], path[i]);
                 }
             }
-        }*/
+        }
     }
 
 }
