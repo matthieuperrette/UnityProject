@@ -14,31 +14,35 @@ public class MenuPrincipal : MonoBehaviour
     public GameObject choixPersos;
     public GameObject UiGame;
     public GameObject buttonStart, buttonMenuPrincipal, buttonContinue, buttonSettings;
-    
+    public AudioManager audioManager;
     public void StartGame()
     {
-        buttonStart.GetComponent<MenuAnimation>().stopAnimating();
+        audioManager.PlaySound("MenuClick");
+        buttonStart.GetComponent<MenuAnimation>().StopAnimating();
         choixPersos.SetActive(true);
         menuPrincipal.SetActive(false);
     }
     public void backToMenu()
     {
-        buttonMenuPrincipal.GetComponent<MenuAnimation>().stopAnimating();
+        audioManager.PlaySound("MenuClick");
+        buttonMenuPrincipal.GetComponent<MenuAnimation>().StopAnimating();
         Time.timeScale = 0;
         SceneManager.LoadScene("MenuPrincipal");
     }
     public void continueGame()
     {
-        buttonContinue.GetComponent<MenuAnimation>().stopAnimating();
+        audioManager.PlaySound("MenuClick");
+        buttonContinue.GetComponent<MenuAnimation>().StopAnimating();
         Time.timeScale = 1;
         UiGame.SetActive(true);
         menuPrincipal.SetActive(false);
     }
     public void Settings()
     {
-         parametres.SetActive(true);
-         menuPrincipal.SetActive(false);
-         buttonSettings.GetComponent<MenuAnimation>().stopAnimating();
+        audioManager.PlaySound("MenuClick");
+        parametres.SetActive(true);
+        menuPrincipal.SetActive(false);
+        buttonSettings.GetComponent<MenuAnimation>().StopAnimating();
     }
 
     private void OnEnable()
@@ -49,6 +53,7 @@ public class MenuPrincipal : MonoBehaviour
 
     public void QuitGame()
     {
+        audioManager.PlaySound("MenuClick");
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false; //en test
 #else

@@ -15,7 +15,7 @@ public class choixJoueurs : MonoBehaviour
     public Dropdown j2;
     public GameObject detection, manette;
     public Chargement chargement;
-
+    public AudioManager audioManager;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +24,7 @@ public class choixJoueurs : MonoBehaviour
 
     public void retour()
     {
+        audioManager.PlaySound("MenuClick");
         menu.SetActive(true);
         parent.SetActive(false);
     }
@@ -36,6 +37,7 @@ public class choixJoueurs : MonoBehaviour
     
     public void validate()
     {
+        audioManager.PlaySound("MenuClick");
         manette.SetActive(false);
         detection.SetActive(false);
         if (j1.value == 1 && j2.value == 1)
@@ -74,6 +76,7 @@ public class choixJoueurs : MonoBehaviour
         {
             inputManager.ReassignManette(1, false);
         }
+        //audioManager.StopSound("MenuMusic");
         parent.SetActive(false);
         chargement.loadLevel();
     }

@@ -15,6 +15,7 @@ public class Parametres : MonoBehaviour
     private GameObject parent;
     public GameObject menuPrincipal, startButton, commandesGO;
     private Commandes commandeCompo;
+    public AudioManager audioManager;
     public void Start()
     {
         int resoIndex = 0;
@@ -38,12 +39,25 @@ public class Parametres : MonoBehaviour
         resolutionDropdown.RefreshShownValue();
         commandeCompo = commandesGO.GetComponent<Commandes>();
     }
-    public void setVolume(float volume)
+    public void setVolumeMain(float volume)
     {
-        mixer.SetFloat("volume", volume);
+        mixer.SetFloat("volume principal", volume);
+    }
+    public void setVolumeMusic(float volume)
+    {
+        mixer.SetFloat("volume musique", volume);
+    }
+    public void setVolumeEffects(float volume)
+    {
+        mixer.SetFloat("volume effet", volume);
+    }
+    public void setVolumeFoleys(float volume)
+    {
+        mixer.SetFloat("volume foley", volume);
     }
     public void retour()
     {
+        audioManager.PlaySound("MenuClick");
         menuPrincipal.SetActive(true);
         parent.SetActive(false);
         EventSystem.current.SetSelectedGameObject(null);
@@ -56,15 +70,16 @@ public class Parametres : MonoBehaviour
     
     public void Commande(int joueur)
     {
+        audioManager.PlaySound("MenuClick");
         commandeCompo.setJoueur(joueur);
         commandeCompo.initialiseTexts();
         commandesGO.SetActive(true);
         parent.SetActive(false);
-        
     }
 
     public void setResolution(int resolutionIndex)
     {
+        audioManager.PlaySound("MenuClick");
          Resolution resolution = resolutions[resolutionIndex];
          Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
     }

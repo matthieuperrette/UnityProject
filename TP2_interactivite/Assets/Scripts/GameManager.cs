@@ -30,7 +30,12 @@ public class GameManager : MonoBehaviour
     private bool gameOver  ;
     
     public GameObject seekerSpawn;  
-    public Transform spawnPosition1, spawnPosition2; 
+    public Transform spawnPosition1, spawnPosition2;
+    public AudioManager audioManager;
+    private float soundTimer = 0f;
+    private float soundTimer2 = 0f;
+    private float soundInterval = 20f;
+    private float soundInterval2 = 80f;
     public static GameManager Instance { get; private set; }
     private void Awake() 
     { 
@@ -134,6 +139,26 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        // Met à jour le temps pour le son
+        soundTimer += Time.deltaTime;
+
+        if (soundTimer >= soundInterval)
+        {
+            print("play spaceAttack");
+            audioManager.PlaySound("SpaceAttack"); // Joue le son
+            soundTimer = 0f;
+        }
+        soundTimer2 += Time.deltaTime;
+
+        if (soundTimer2 >= soundInterval2)
+        {
+            print("play rimble");
+            audioManager.PlaySound("SpaceRumbleD");
+            audioManager.PlaySound("SpaceRumbleG");
+            soundTimer2 = 0f;
+        }
+        
+        
         time += Time.deltaTime;
         if(!j1finish)
             timerJ1.text = time.ToString("00:00");

@@ -6,6 +6,7 @@ public class EcranAccueil : MonoBehaviour
 {
     private GameObject ecran;
     public GameObject menu;
+    public AudioManager audioManager;
     // Start is called before the first frame update
     void Start()
     {
@@ -17,6 +18,7 @@ public class EcranAccueil : MonoBehaviour
     {
         if (Input.anyKey)
         {
+            audioManager.PlaySound("MenuClick");
             menu.SetActive(true);
             ecran.SetActive(false);
         }

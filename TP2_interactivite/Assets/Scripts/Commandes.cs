@@ -14,7 +14,7 @@ public class Commandes : MonoBehaviour
     public GameObject parametres, pressKeyGO;
     public PressKey pressKey;
     public Text espaceClavier, rueeClavier, droiteClavier, gaucheClavier, espaceManette, rueeManette, stickManette, echapeClavier, echapeManette;
-
+    public AudioManager audioManager;
     public void setJoueur(int joueur)
     {
         this.joueur = joueur;
@@ -22,13 +22,14 @@ public class Commandes : MonoBehaviour
 
     public void retour()
     {
-        
+        audioManager.PlaySound("MenuClick");
         parent.SetActive(false);
         parametres.SetActive(true);
     }
     
     public void CommandesButton(int actionCode)
     {
+        audioManager.PlaySound("MenuClick");
         _actionCode = actionCode;
         action = Actions.Jump; //trash
         bool manette = false;// trash
@@ -103,6 +104,7 @@ public class Commandes : MonoBehaviour
 
     public void changeButton(KeyCode key)
     {
+        audioManager.PlaySound("MenuClick");
         Text toModify = espaceClavier;//trash
         string value = key.ToString();
         switch (_actionCode)
