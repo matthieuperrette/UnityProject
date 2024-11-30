@@ -15,7 +15,8 @@ public class AudioManager : MonoBehaviour
     {
         foreach (Son s in sounds)
         {
-            s.source = gameObject.AddComponent<AudioSource>();
+            s.createSource();
+            //s.source = s.parent.AddComponent<AudioSource>();
             s.source.clip = s.clip;
             s.source.loop = s.loop;
             s.source.minDistance = s.minDistance;
@@ -25,7 +26,7 @@ public class AudioManager : MonoBehaviour
             //s.source.rolloffMode = AudioRolloffMode.Linear; // Mode de rolloff par défaut.
             s.source.dopplerLevel = 1.0f;
             s.source.spread = 0.0f;
-            s.source.transform.position = s.position;
+            //s.source.transform.position = s.position;
             Debug.Log($"Sound {s.nom} - Position: {s.source.transform.position}, SpatialBlend: {s.source.spatialBlend}, Volume: {s.source.volume}");
             switch (s.groupType)
             {
@@ -44,6 +45,7 @@ public class AudioManager : MonoBehaviour
             }
             if (s.playOnAwake)
             {
+                print("play " + s.nom);
                 s.source.Play();
             }
         }

@@ -862,6 +862,7 @@ MonoBehaviour:
   seekerSpawn: {fileID: 0}
   spawnPosition1: {fileID: 0}
   spawnPosition2: {fileID: 0}
+  audioManager: {fileID: 0}
 --- !u!4 &71075072
 Transform:
   m_ObjectHideFlags: 0
@@ -2112,8 +2113,6 @@ MonoBehaviour:
   choixPersos: {fileID: 264936606}
   UiGame: {fileID: 0}
   buttonStart: {fileID: 785033857}
-  buttonMenuPrincipal: {fileID: 0}
-  buttonContinue: {fileID: 0}
   buttonSettings: {fileID: 217290537}
   audioManager: {fileID: 2125248071}
 --- !u!1 &354704881
@@ -4194,7 +4193,6 @@ MonoBehaviour:
   spatialBlend: 0
   minDistance: 0
   maxDistance: 0
-  position: {x: 0, y: 0, z: 0}
 --- !u!1 &645546104
 GameObject:
   m_ObjectHideFlags: 0
@@ -11701,12 +11699,11 @@ MonoBehaviour:
   nom: MenuClick
   loop: 0
   clip: {fileID: 8300000, guid: 77c5c0f3f034b1b4fa54f656e8cfe586, type: 3}
-  volume: 0.5
+  volume: 0.25
   playOnAwake: 0
   spatialBlend: 0
   minDistance: 0
   maxDistance: 0
-  position: {x: 0, y: 0, z: 0}
 --- !u!1 &1877846298
 GameObject:
   m_ObjectHideFlags: 0

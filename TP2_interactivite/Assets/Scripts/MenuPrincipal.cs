@@ -13,7 +13,7 @@ public class MenuPrincipal : MonoBehaviour
     public GameObject menuPrincipal;
     public GameObject choixPersos;
     public GameObject UiGame;
-    public GameObject buttonStart, buttonMenuPrincipal, buttonContinue, buttonSettings;
+    public GameObject buttonStart, buttonSettings;
     public AudioManager audioManager;
     public void StartGame()
     {
@@ -25,24 +25,22 @@ public class MenuPrincipal : MonoBehaviour
     public void backToMenu()
     {
         audioManager.PlaySound("MenuClick");
-        buttonMenuPrincipal.GetComponent<MenuAnimation>().StopAnimating();
         Time.timeScale = 0;
         SceneManager.LoadScene("MenuPrincipal");
     }
     public void continueGame()
     {
         audioManager.PlaySound("MenuClick");
-        buttonContinue.GetComponent<MenuAnimation>().StopAnimating();
         Time.timeScale = 1;
         UiGame.SetActive(true);
         menuPrincipal.SetActive(false);
     }
     public void Settings()
     {
+        buttonSettings.GetComponent<MenuAnimation>().StopAnimating();
         audioManager.PlaySound("MenuClick");
         parametres.SetActive(true);
         menuPrincipal.SetActive(false);
-        buttonSettings.GetComponent<MenuAnimation>().StopAnimating();
     }
 
     private void OnEnable()

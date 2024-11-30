@@ -17,9 +17,9 @@ public class Son : MonoBehaviour
     public float spatialBlend;
     public float minDistance;
     public float maxDistance;
-    public Vector3 position;
 
-    private void Awake(){
-        position = gameObject.transform.position;
+    public void createSource()
+    {
+        source = gameObject.AddComponent<AudioSource>();
     }
 }
