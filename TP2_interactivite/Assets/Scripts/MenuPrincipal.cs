@@ -13,19 +13,23 @@ public class MenuPrincipal : MonoBehaviour
     public GameObject menuPrincipal;
     public GameObject choixPersos;
     public GameObject UiGame;
+    public GameObject buttonStart, buttonMenuPrincipal, buttonContinue, buttonSettings;
     
     public void StartGame()
     {
+        buttonStart.GetComponent<MenuAnimation>().stopAnimating();
         choixPersos.SetActive(true);
         menuPrincipal.SetActive(false);
     }
     public void backToMenu()
     {
+        buttonMenuPrincipal.GetComponent<MenuAnimation>().stopAnimating();
         Time.timeScale = 0;
         SceneManager.LoadScene("MenuPrincipal");
     }
     public void continueGame()
     {
+        buttonContinue.GetComponent<MenuAnimation>().stopAnimating();
         Time.timeScale = 1;
         UiGame.SetActive(true);
         menuPrincipal.SetActive(false);
@@ -34,6 +38,7 @@ public class MenuPrincipal : MonoBehaviour
     {
          parametres.SetActive(true);
          menuPrincipal.SetActive(false);
+         buttonSettings.GetComponent<MenuAnimation>().stopAnimating();
     }
 
     private void OnEnable()

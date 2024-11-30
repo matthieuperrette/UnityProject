@@ -848,6 +848,19 @@ MonoBehaviour:
   time: 0
   timerJ1: {fileID: 0}
   timerJ2: {fileID: 0}
+  player1Rb: {fileID: 0}
+  player2Rb: {fileID: 0}
+  isDashingJ1: 0
+  isDashingJ2: 0
+  moveSpeed: 5
+  dashSpeed: 15
+  dashDuration: 0.2
+  dashTime: 0
+  jumpForce: 10
+  target: {fileID: 0}
+  seekerSpawn: {fileID: 0}
+  spawnPosition1: {fileID: 0}
+  spawnPosition2: {fileID: 0}
 --- !u!4 &71075072
 Transform:
   m_ObjectHideFlags: 0
@@ -1201,6 +1214,7 @@ GameObject:
   - component: {fileID: 217290541}
   - component: {fileID: 217290540}
   - component: {fileID: 217290539}
+  - component: {fileID: 217290542}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1322,6 +1336,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 217290537}
   m_CullTransparentMesh: 1
+--- !u!114 &217290542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217290537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af0a46be574cf742afd3af393b08c9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationDuration: 0.75
+  endPosition: {x: 0, y: 0, z: 0}
+  endScale: {x: 1, y: 1, z: 1}
+  endColor: {r: 0.9748427, g: 0.6897471, b: 0.6897471, a: 1}
 --- !u!1 &264936606
 GameObject:
   m_ObjectHideFlags: 0
@@ -1707,8 +1737,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 785033858}
   - {fileID: 217290538}
+  - {fileID: 785033858}
   - {fileID: 1239621752}
   m_Father: {fileID: 1041011177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1771,6 +1801,10 @@ MonoBehaviour:
   menuPrincipal: {fileID: 298566470}
   choixPersos: {fileID: 264936606}
   UiGame: {fileID: 0}
+  buttonStart: {fileID: 785033857}
+  buttonMenuPrincipal: {fileID: 0}
+  buttonContinue: {fileID: 0}
+  buttonSettings: {fileID: 217290537}
 --- !u!1 &354704881
 GameObject:
   m_ObjectHideFlags: 0
@@ -4944,6 +4978,7 @@ GameObject:
   - component: {fileID: 785033861}
   - component: {fileID: 785033860}
   - component: {fileID: 785033859}
+  - component: {fileID: 785033862}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -5065,6 +5100,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 785033857}
   m_CullTransparentMesh: 1
+--- !u!114 &785033862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785033857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af0a46be574cf742afd3af393b08c9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationDuration: 0.75
+  endPosition: {x: 0, y: 0, z: 0}
+  endScale: {x: 1, y: 1, z: 1}
+  endColor: {r: 0.9748427, g: 0.6897471, b: 0.6897471, a: 1}
 --- !u!1 &890238027
 GameObject:
   m_ObjectHideFlags: 0
@@ -6884,6 +6935,7 @@ GameObject:
   - component: {fileID: 1239621755}
   - component: {fileID: 1239621754}
   - component: {fileID: 1239621753}
+  - component: {fileID: 1239621756}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -7005,6 +7057,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1239621751}
   m_CullTransparentMesh: 1
+--- !u!114 &1239621756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239621751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af0a46be574cf742afd3af393b08c9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animationDuration: 0.75
+  endPosition: {x: 0, y: 0, z: 0}
+  endScale: {x: 1.125, y: 1.125, z: 1}
+  endColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1248082780
 GameObject:
   m_ObjectHideFlags: 0
