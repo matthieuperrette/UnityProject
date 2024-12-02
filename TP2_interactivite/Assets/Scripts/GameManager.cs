@@ -167,6 +167,7 @@ public class GameManager : MonoBehaviour
         if(inputManager.isPressed(0, Actions.Jump))
         {
             print("Jump 1");
+            audioManager.PlaySound("Jump1");
             Jump(player1Rb);
         }
         // condition du dash 
@@ -210,6 +211,7 @@ public class GameManager : MonoBehaviour
         if (inputManager.isPressed(1, Actions.Jump))
         {
              print("Jump 2");
+             audioManager.PlaySound("Jump2");
              Jump(player2Rb);
         }
 
@@ -269,7 +271,6 @@ public class GameManager : MonoBehaviour
     {
         if (Mathf.Abs(rb.velocity.y) < 0.001f)
         {
-            audioManager.PlaySound("Jump");
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }

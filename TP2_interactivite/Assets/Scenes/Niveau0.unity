@@ -1849,6 +1849,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 189691679}
   m_CullTransparentMesh: 1
+--- !u!1 &212991952
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 212991953}
+  - component: {fileID: 212991954}
+  m_Layer: 0
+  m_Name: JumpSound (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &212991953
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212991952}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.360917, y: 0.060605284, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692611683}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &212991954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212991952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6294f25629047b04cac55fe1f08551f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groupType: 2
+  source: {fileID: 0}
+  nom: Jump2
+  loop: 0
+  clip: {fileID: 8300000, guid: c64369b13b2e8fc488a48e5171678cc0, type: 3}
+  volume: 0.5
+  playOnAwake: 0
+  spatialBlend: 1
+  minDistance: 1
+  maxDistance: 10
 --- !u!1 &223746075
 GameObject:
   m_ObjectHideFlags: 0
@@ -4632,6 +4686,7 @@ Transform:
   m_Children:
   - {fileID: 1974365747}
   - {fileID: 1880884241}
+  - {fileID: 212991953}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &698188663
@@ -5567,6 +5622,7 @@ MonoBehaviour:
   - {fileID: 1889805318}
   - {fileID: 1219200537}
   - {fileID: 1676316321}
+  - {fileID: 212991954}
 --- !u!4 &891671921
 Transform:
   m_ObjectHideFlags: 0
@@ -6931,7 +6987,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   groupType: 2
   source: {fileID: 0}
-  nom: Jump
+  nom: Jump1
   loop: 0
   clip: {fileID: 8300000, guid: c64369b13b2e8fc488a48e5171678cc0, type: 3}
   volume: 0.5
