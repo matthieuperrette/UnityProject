@@ -78,6 +78,7 @@ public class GameManager : MonoBehaviour
     // ReSharper disable Unity.PerformanceAnalysis
     private void finish(int joueur)
     {
+        audioManager.PlaySound("Win");
         if (joueur == 0)
         {
             winerJ1.SetActive(true);
@@ -163,9 +164,11 @@ public class GameManager : MonoBehaviour
         //inputManager.ReassignManette(0, true); // change le joueur manette / clavier
         
         //utilisation de l'input manager pour le joueur 0
-        if(inputManager.isPressed(0, Actions.Jump)){
+        if(inputManager.isPressed(0, Actions.Jump))
+        {
             print("Jump 1");
-            Jump(player1Rb);}
+            Jump(player1Rb);
+        }
         // condition du dash 
      
         
@@ -266,6 +269,7 @@ public class GameManager : MonoBehaviour
     {
         if (Mathf.Abs(rb.velocity.y) < 0.001f)
         {
+            audioManager.PlaySound("Jump");
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
