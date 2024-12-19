@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4265766698002561096}
   - component: {fileID: 2710535237890627902}
   - component: {fileID: 3915788734080951265}
+  - component: {fileID: 3899645190985023401}
   m_Layer: 0
   m_Name: seeker
   m_TagString: seeker
@@ -146,3 +147,25 @@ MonoBehaviour:
   inputManager: {fileID: 0}
   target: {fileID: 0}
   targetScript: {fileID: 0}
+  animator: {fileID: 3899645190985023401}
+--- !u!95 &3899645190985023401
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303188108228442363}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 31672e2f8e86db44986dd6a44551dbbf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

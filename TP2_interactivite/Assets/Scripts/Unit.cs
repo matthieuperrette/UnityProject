@@ -10,12 +10,15 @@ public class Unit : MonoBehaviour
     private float speed = 2;
     private bool isFleeing =false;
     private Vector2[] path;
+    public Animator animator;
     int targetIndex;
     private Transform detectedPlayer;  
     
 
     void Start()
     {
+        animator = GetComponent<Animator>();
+        animator.SetBool("IsFleeing", false); // Désactive l'animation de fuite
         if (target == null)
         {
             GameObject targetObject = GameObject.FindWithTag("Target"); // Tag à assigner à la target
@@ -32,12 +35,36 @@ public class Unit : MonoBehaviour
         {
             Debug.LogError("Target introuvable dans la scène !");
         }
-        if(StaticInfos.IA==1) speed = .5f;// gestion de la dificulté
-        if(StaticInfos.IA==2) speed = 1f;
-        if(StaticInfos.IA==3) speed = 2f;
+        if(StaticInfos.IA==1) speed = .2f;// gestion de la dificulté
+        if(StaticInfos.IA==2) speed = .5f;
+        if(StaticInfos.IA==3) speed = 1f;
         PathRequestManager.RequestPath(transform.position, target.position, OnPathfound);
     }
    
+    
+    void Update()
+    {
+        // Comparer la position x de la cible par rapport à celle de l'IA
+        if (target != null)
+        {
+            if (target.position.x > transform.position.x)
+            {
+                // Cible à droite, regarder à droite
+                transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+            }
+            else
+            {
+                // Cible à gauche, regarder à gauche
+                transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+            }
+
+            // Mettre à jour la rotation pour regarder la cible
+            Vector3 dir = target.position - transform.position;
+            var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        }
+    }
+    
     public void OnPathfound(Vector2[] newPath, bool pathSuccessful)
     {
         if (pathSuccessful)
@@ -90,7 +117,7 @@ public class Unit : MonoBehaviour
     private IEnumerator FleeFromPlayer(Transform player)
     {
         isFleeing = true;
-
+        animator.SetBool("IsFleeing", true); 
         
         Vector2 fleeDirection = ((Vector2)transform.position - (Vector2)player.position).normalized;
 
@@ -107,7 +134,9 @@ public class Unit : MonoBehaviour
             yield return null;  
         }
 
-        isFleeing = false;  
+        isFleeing = false;
+        animator.SetBool("IsFleeing", false); // Désactive l'animation de fuite
+
         PathRequestManager.RequestPath(transform.position, target.position, OnPathfound);  
     }
     void OnDrawGizmos()
