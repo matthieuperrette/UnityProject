@@ -35,6 +35,12 @@ public class choixJoueurs : MonoBehaviour
        
     }
     
+    public void seed(string seed)
+    {
+        print("changed +" + seed);
+        StaticInfos.seed = seed;
+    }
+    
     public void validate()
     {
         audioManager.PlaySound("MenuClick");
