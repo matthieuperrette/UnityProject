@@ -59,9 +59,7 @@ public class Unit : MonoBehaviour
             }
 
             // Mettre à jour la rotation pour regarder la cible
-            Vector3 dir = target.position - transform.position;
-            var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+         
         }
     }
     
