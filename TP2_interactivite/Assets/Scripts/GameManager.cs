@@ -61,6 +61,7 @@ public class GameManager : MonoBehaviour
         
         animator1= player1Rb.GetComponent<Animator>();
         animator2= player2Rb.GetComponent<Animator>();
+        
         StartSpawningCycle();
         print("bot value is"+  StaticInfos.IA);
     }
