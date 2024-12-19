@@ -28,6 +28,9 @@ public class GameManager : MonoBehaviour
     public float jumpForce = 10f;
     public Target target;
     private bool gameOver  ;
+    public Animator animator1;
+    public Animator animator2;
+    
     
     public GameObject seekerSpawn;  
     public Transform spawnPosition1, spawnPosition2;
@@ -56,7 +59,8 @@ public class GameManager : MonoBehaviour
         endPanel.SetActive(false);
         gameOver = false;
         
-        
+        animator1= player1Rb.GetComponent<Animator>();
+        animator2= player2Rb.GetComponent<Animator>();
         StartSpawningCycle();
         print("bot value is"+  StaticInfos.IA);
     }
@@ -160,7 +164,25 @@ public class GameManager : MonoBehaviour
             finish(2);
         }
         
+        if (Mathf.Abs(player1Rb.velocity.x) < 0.01f)
+        {
+            animator1.SetFloat("Speed", 0);
+        }
+
+        if (Mathf.Abs(player2Rb.velocity.x) < 0.01f)
+        {
+            animator2.SetFloat("Speed", 0);
+        }
         
+        if (Mathf.Abs(player1Rb.velocity.y) > 1.01f)
+        {
+            animator1.SetBool("IsJumping", false);
+        }
+
+        if (Mathf.Abs(player2Rb.velocity.y) < 1.01f)
+        {
+            animator2.SetBool("IsJumping", false);
+        }
         //inputManager.ReassignManette(0, true); // change le joueur manette / clavier
         
         //utilisation de l'input manager pour le joueur 0
@@ -213,6 +235,7 @@ public class GameManager : MonoBehaviour
              print("Jump 2");
              audioManager.PlaySound("Jump2");
              Jump(player2Rb);
+             
         }
 
 
@@ -258,12 +281,38 @@ public class GameManager : MonoBehaviour
     {
         print("move left");
         rb.velocity = new Vector2(-moveSpeed, rb.velocity.y);
+        
+        if (rb.transform.localScale.x > 0)
+        {
+            rb.transform.localScale = new Vector3(-Mathf.Abs(rb.transform.localScale.x), rb.transform.localScale.y, rb.transform.localScale.z);
+        }
+        if (rb == player1Rb)
+        {
+            animator1.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
+        }
+        else if (rb == player2Rb)
+        {
+            animator2.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
+        }
+       
     }
 
     void MoveRight(Rigidbody2D rb)
     {
         print("Move Right");
         rb.velocity = new Vector2(moveSpeed, rb.velocity.y);
+        if (rb.transform.localScale.x < 0)
+        {
+            rb.transform.localScale = new Vector3(Mathf.Abs(rb.transform.localScale.x), rb.transform.localScale.y, rb.transform.localScale.z);
+        }
+        if (rb == player1Rb)
+        {
+            animator1.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
+        }
+        else if (rb == player2Rb)
+        {
+            animator2.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
+        }
         
     }
 
@@ -273,6 +322,15 @@ public class GameManager : MonoBehaviour
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
+        if (rb == player1Rb)
+        {
+            animator1.SetBool("IsJumping", true);
+        }
+        else if (rb == player2Rb)
+        {
+            animator2.SetBool("IsJumping", true);
+        }
+        
     }
 
     void Dash(Rigidbody2D rb, int direction, ref bool isDashing)
