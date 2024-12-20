@@ -859,6 +859,8 @@ MonoBehaviour:
   dashTime: 0
   jumpForce: 10
   target: {fileID: 0}
+  animator1: {fileID: 0}
+  animator2: {fileID: 0}
   seekerSpawn: {fileID: 0}
   spawnPosition1: {fileID: 0}
   spawnPosition2: {fileID: 0}
@@ -14036,6 +14038,8 @@ MonoBehaviour:
   musique: {fileID: 8065154558126808585, guid: 004211bba8f6ab5458d7493190b74eed, type: 2}
   effet: {fileID: 1076479553521016783, guid: 004211bba8f6ab5458d7493190b74eed, type: 2}
   foley: {fileID: -9043863437294315673, guid: 004211bba8f6ab5458d7493190b74eed, type: 2}
+  chillMusic: {fileID: 0}
+  intenseMusic: {fileID: 0}
   sounds:
   - {fileID: 1864447992}
   - {fileID: 626293921}

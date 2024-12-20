@@ -30,8 +30,9 @@ public class GameManager : MonoBehaviour
     private bool gameOver  ;
     public Animator animator1;
     public Animator animator2;
-    
-    
+    private bool isIntenseMusicPlaying = false;
+    private float targetHeight;
+    private float halfwayHeight;
     public GameObject seekerSpawn;  
     public Transform spawnPosition1, spawnPosition2;
     public AudioManager audioManager;
@@ -51,6 +52,7 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
+       
         Time.timeScale = 1;
         timerJ1.text = "00:00";
         timerJ2.text = "00:00";
@@ -62,6 +64,10 @@ public class GameManager : MonoBehaviour
         animator1= player1Rb.GetComponent<Animator>();
         animator2= player2Rb.GetComponent<Animator>();
         
+        targetHeight = target.transform.position.y;
+        halfwayHeight = targetHeight * 0.5f;
+         
+       
         StartSpawningCycle();
         print("bot value is"+  StaticInfos.IA);
     }
@@ -74,6 +80,9 @@ public class GameManager : MonoBehaviour
             Instantiate(seekerSpawn, _position.position, Quaternion.identity);
             
             Debug.Log($"Object spawned at {_position}");
+         
+                audioManager.PlayJingleAtPosition("SpawnJingle", _position.position);
+             
         }
         else
         {
@@ -109,8 +118,13 @@ public class GameManager : MonoBehaviour
         print("Fin de la partie");
         endPanel.SetActive(true);
         Time.timeScale = 0;
+        ChangeGameState(AudioManager.GameState.Menu);
     }
-    
+    public void ChangeGameState(AudioManager.GameState newState)
+    {
+        Debug.Log($"Changement d'état vers {newState}");
+        audioManager.PlayMusicByState(newState);
+    }
     public void StartSpawningCycle()
     {
         StartCoroutine(SpawnCycle());
@@ -184,7 +198,23 @@ public class GameManager : MonoBehaviour
         {
             animator2.SetBool("IsJumping", false);
         }
+    
         //inputManager.ReassignManette(0, true); // change le joueur manette / clavier
+        
+        if (!isIntenseMusicPlaying && (player1Rb.position.y >= halfwayHeight || player2Rb.position.y >= halfwayHeight))
+        {
+            isIntenseMusicPlaying = true; // Marque que la musique intense est en cours
+            audioManager.PlayMusicByState(AudioManager.GameState.GameplayIntense);
+        }
+        // Vérification pour revenir à la musique chill
+        else if (isIntenseMusicPlaying && (player1Rb.position.y < halfwayHeight && player2Rb.position.y < halfwayHeight))
+        {
+            isIntenseMusicPlaying = false; // Marque que la musique chill est en cours
+            audioManager.PlayMusicByState(AudioManager.GameState.GameplayCalm);
+             
+        }
+         
+        
         
         //utilisation de l'input manager pour le joueur 0
         if(inputManager.isPressed(0, Actions.Jump))

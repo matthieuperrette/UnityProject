@@ -8,7 +8,10 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
     public AudioMixerGroup principal, musique, effet, foley;
-
+    public AudioClip chillMusic;
+    public AudioClip intenseMusic;
+    private AudioSource musicSource;
+    
     [SerializeField]private Son[] sounds;
 
     private void Awake()
@@ -28,6 +31,9 @@ public class AudioManager : MonoBehaviour
             s.source.spread = 0.0f;
             //s.source.transform.position = s.position;
             Debug.Log($"Sound {s.nom} - Position: {s.source.transform.position}, SpatialBlend: {s.source.spatialBlend}, Volume: {s.source.volume}");
+             
+        
+            
             switch (s.groupType)
             {
                 case Son.GroupType.Principal:
@@ -49,6 +55,8 @@ public class AudioManager : MonoBehaviour
                 s.source.Play();
             }
         }
+        
+        
     }
     
     
@@ -69,7 +77,94 @@ public class AudioManager : MonoBehaviour
         }
     }
     
+    
+    public void CrossfadeMusic(string currentClip, string nextClip, float duration)
+    {
+        Son current = Array.Find(sounds, sound => sound.nom == currentClip);
+        Son next = Array.Find(sounds, sound => sound.nom == nextClip);
 
+        if (current != null && next != null)
+        {
+            StartCoroutine(Crossfade(current.source, next.source, duration));
+        }
+    }
+
+    private IEnumerator Crossfade(AudioSource current, AudioSource next, float duration)
+    {
+        float elapsedTime = 0f;
+
+        next.Play();
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            current.volume = Mathf.Lerp(.5f, 0f, elapsedTime / duration);
+            next.volume = Mathf.Lerp(0f, .5f, elapsedTime / duration);
+            yield return null;
+        }
+
+        current.Stop();
+        current.volume = .5f;  
+    }
+    
+    public void PlayJingle(string jingleName)
+    {
+        Son jingle = Array.Find(sounds, sound => sound.nom == jingleName);
+        if (jingle != null)
+        {
+            jingle.source.PlayOneShot(jingle.clip);
+        }
+    }
+    public void PlayJingleAtPosition(string jingleName, Vector3 position)
+    {
+        Son jingle = Array.Find(sounds, sound => sound.nom == jingleName);
+        if (jingle != null)
+        {
+            AudioSource.PlayClipAtPoint(jingle.clip, position);
+        }
+    }
+  
+    public void PlayMusicByState(GameState state)
+    {
+        string nextMusicName = "";
+
+        switch (state)
+        {
+            case GameState.Menu:
+                nextMusicName = "MenuMusic";
+                break;
+            case GameState.GameplayCalm:
+                nextMusicName = "MusicGameplay";
+                break;
+            case GameState.GameplayIntense:
+                nextMusicName = "MusicIntense";
+                break;
+        }
+
+        if (!string.IsNullOrEmpty(nextMusicName))
+        {
+            Son currentMusic = Array.Find(sounds, sound => sound.source.isPlaying);
+            if (currentMusic != null && currentMusic.nom != nextMusicName)
+            {
+                print("Playing " + currentMusic.nom);
+                print("Playing " + nextMusicName);
+                CrossfadeMusic(currentMusic.nom, nextMusicName, 2f); // Transition fluide
+            }
+            // Si aucune musique ne joue
+            else if (currentMusic == null) 
+            {
+                PlaySound(nextMusicName); // Démarrage direct sans crossfade
+            }
+        }
+    }
+    
+   
+    public enum GameState
+    {
+        Menu,
+        GameplayCalm,
+        GameplayIntense
+    }
     // Update is called once per frame
     void Update()
     {

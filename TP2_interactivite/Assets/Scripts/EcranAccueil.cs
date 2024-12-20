@@ -10,9 +10,10 @@ public class EcranAccueil : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        ecran = gameObject;
+        ecran = gameObject; 
+       
     }
-
+   
     // Update is called once per frame
     void Update()
     {

@@ -21,6 +21,7 @@ public class MenuPrincipal : MonoBehaviour
         buttonStart.GetComponent<MenuAnimation>().StopAnimating();
         choixPersos.SetActive(true);
         menuPrincipal.SetActive(false);
+        
     }
     public void backToMenu()
     {
@@ -34,6 +35,7 @@ public class MenuPrincipal : MonoBehaviour
         Time.timeScale = 1;
         UiGame.SetActive(true);
         menuPrincipal.SetActive(false);
+       
     }
     public void Settings()
     {
